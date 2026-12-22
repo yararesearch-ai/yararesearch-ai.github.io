@@ -5,27 +5,35 @@ section: Getting Started
 order: 2
 ---
 
-YARA Local AI Studio is available as a native desktop app. Initial v1.0.0 release installers target **macOS 12.0 or later** on both Apple Silicon and Intel Macs.
+YARA Studio is available as a native desktop app. Initial v1.0.0 release installers target **macOS 12.0 or later** on both Apple Silicon and Intel Macs.
 
-## Installers
+## Quick Install (Terminal)
+
+On macOS, you can install directly via Terminal. The script detects Apple Silicon vs Intel, verifies the SHA-256 checksum before mounting, and copies the app into `/Applications` (or `~/Applications` if `/Applications` isn't writable):
+
+```bash
+curl -fsSL https://yararesearch.com/install.sh | sh
+```
+
+## Direct Download Installers
 
 | Platform | Architecture | Installer Artifact | Local Engine |
 | :--- | :--- | :--- | :--- |
-| **macOS (Apple Silicon)** | `arm64` (M1–M4) | [`YARA-AI-Studio_1.0.0_aarch64.dmg`](https://github.com/yara-releases/yara-studio-releases/releases/download/v1.0.0/YARA-AI-Studio_1.0.0_aarch64.dmg) | Built-in (Metal + CPU) |
-| **macOS (Intel)** | `x86_64` | [`YARA-AI-Studio_1.0.0_x64.dmg`](https://github.com/yara-releases/yara-studio-releases/releases/download/v1.0.0/YARA-AI-Studio_1.0.0_x64.dmg) | Built-in (CPU + Accelerate) |
+| **macOS (Apple Silicon)** | `arm64` (M1–M4) | [`YARA-Studio_1.0.0_aarch64.dmg`](https://github.com/yara-releases/yara-studio-releases/releases/download/v1.0.0/YARA-Studio_1.0.0_aarch64.dmg) | Built-in (Metal + CPU) |
+| **macOS (Intel)** | `x86_64` | [`YARA-Studio_1.0.0_x64.dmg`](https://github.com/yara-releases/yara-studio-releases/releases/download/v1.0.0/YARA-Studio_1.0.0_x64.dmg) | Built-in (CPU + Accelerate) |
 | **Windows** | `x64` (`.msi` / NSIS) | Planned | Coming later |
 | **Linux** | `x64` (`.deb` / `AppImage`) | Planned | Coming later |
 
-> View full release notes and SHA-256 checksums on the [v1.0.0 Release page](https://github.com/yara-releases/yara-studio-releases/releases/tag/v1.0.0) or on the [YARA AI Studio downloads page](/studio#downloads).
+> View full release notes and SHA-256 checksums on the [YARA Studio Release Notes](/studio/releases) page or download from [YARA Studio](/studio#downloads).
 
 ## First Launch on macOS (Gatekeeper)
 
-Initial unsigned beta `.dmg` builds display a macOS Gatekeeper warning on first launch until Apple Developer ID signing and notarization are enabled.
+Initial beta `.dmg` builds display a macOS Gatekeeper warning on first launch.
 
-1. Drag **YARA AI Studio.app** into your **Applications** folder.
+1. Drag **YARA Studio.app** into your **Applications** folder.
 2. Open the app once and dismiss the warning dialog.
 3. Open **System Settings → Privacy & Security**.
-4. Scroll to the Security section and click **Open Anyway** next to YARA AI Studio.
+4. Scroll to the Security section and click **Open Anyway** next to YARA Studio.
 
 ## Zero-Setup Local Engine
 

@@ -5,7 +5,7 @@ section: Core Guide
 order: 2
 ---
 
-Unlike this online reference documentation, the **Learn** module inside YARA AI Studio is built for **100% offline conceptual learning** and hands-on experimentation.
+Unlike this online reference documentation, the **Learn** module inside YARA Studio is built for **100% offline conceptual learning** and hands-on experimentation.
 
 ## What's Included
 

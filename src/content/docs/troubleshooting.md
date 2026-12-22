@@ -7,9 +7,9 @@ order: 1
 
 ## macOS Gatekeeper Blocks First Launch
 
-Until Apple Developer ID signing and notarization are enabled on release builds, macOS shows an *"unidentified developer"* prompt on first launch.
+On first launch, macOS may show an *"unidentified developer"* prompt for beta `.dmg` builds.
 
-- Move **YARA AI Studio.app** into `/Applications`.
+- Move **YARA Studio.app** into `/Applications`.
 - Open **System Settings → Privacy & Security → Open Anyway**.
 - Confirm the app starts and reports **Engine ready** in the top status bar.
 
@@ -17,7 +17,7 @@ Until Apple Developer ID signing and notarization are enabled on release builds,
 
 macOS `.dmg` installers ship with a built-in local engine, so no Homebrew or separate setup is required. If **Diagnostics** reports that no engine is detected:
 
-- Confirm you launched **YARA AI Studio.app** directly from `/Applications` rather than from inside a temporary folder.
+- Confirm you launched **YARA Studio.app** directly from `/Applications` rather than from inside a temporary folder.
 - You can also connect an existing local runtime (such as Ollama or a compatible local server) from **Settings** or **My Models**.
 
 ## Out-of-Memory or Slow Responses

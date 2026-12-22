@@ -1,12 +1,12 @@
 ---
 title: Introduction
-description: What YARA Local AI Studio is, its core principles, and what stays private on your device.
+description: What YARA Studio is, its core principles, and what stays private on your device.
 section: Getting Started
 order: 1
 badge: v1.0.0
 ---
 
-**YARA Local AI Studio** is a desktop application and local AI workspace for discovering, downloading, running, evaluating, and serving open-weights language models directly on your own hardware.
+**YARA Studio** is a desktop application and local AI workspace for discovering, downloading, running, evaluating, and serving open-weights language models directly on your own hardware.
 
 ## Core Principles
 
@@ -29,6 +29,6 @@ badge: v1.0.0
 
 ## Next Steps
 
-- Continue to [Installation](/studio/docs/installation) to set up YARA AI Studio on macOS.
+- Continue to [Installation](/studio/docs/installation) to set up YARA Studio on macOS.
 - Explore every workspace in [Core Features](/studio/docs/features).
 - Connect editors and scripts using the [API Reference](/studio/docs/api-reference) and [SDKs](/studio/docs/sdks).

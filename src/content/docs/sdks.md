@@ -1,11 +1,11 @@
 ---
 title: Client SDKs
-description: Lightweight client SDKs for calling YARA AI Studio's local API from JavaScript/TypeScript and Python.
+description: Lightweight client SDKs for calling YARA Studio's local API from JavaScript/TypeScript and Python.
 section: Developers
 order: 2
 ---
 
-YARA AI Studio provides lightweight, **zero-dependency** client libraries covering chat completions, Anthropic messages, embeddings, reranking, and MCP calls.
+YARA Studio provides lightweight, **zero-dependency** client libraries covering chat completions, Anthropic messages, embeddings, reranking, and MCP calls.
 
 ## JavaScript / TypeScript SDK (`@yara/sdk`)
 

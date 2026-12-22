@@ -1,12 +1,12 @@
 ---
 title: Local API Reference
-description: HTTP endpoints exposed by YARA AI Studio's local API server, authentication headers, and curl examples.
+description: HTTP endpoints exposed by YARA Studio's local API server, authentication headers, and curl examples.
 section: Developers
 order: 1
 badge: OpenAI + Anthropic
 ---
 
-YARA AI Studio includes a local HTTP API server that listens on **`http://127.0.0.1:12345`** by default. All endpoints are compatible with local clients and accept your configured local API key when authentication is enabled.
+YARA Studio includes a local HTTP API server that listens on **`http://127.0.0.1:12345`** by default. All endpoints are compatible with local clients and accept your configured local API key when authentication is enabled.
 
 ## Authentication
 

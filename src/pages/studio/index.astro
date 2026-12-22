@@ -1,6 +1,6 @@
 ---
 // src/pages/studio/index.astro
-// YARA Local AI Studio — Product Overview & Downloads
+// YARA Studio — Product Overview & Downloads
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import release from '../../data/studio-release.json';
 
@@ -98,7 +98,7 @@ const productHighlights = [
 ---
 
 <BaseLayout
-  title="YARA AI Studio | Local AI Control Plane"
+  title="YARA Studio | Local AI Control Plane"
   description="Discover, run, evaluate, and serve open-weights language models locally on your own hardware with zero cloud dependencies."
 >
   <!-- Hero -->
@@ -111,7 +111,7 @@ const productHighlights = [
         </div>
 
         <h1 id="studio-title" class="studio-title">
-          YARA <span class="gradient-text-blue">Local AI Studio</span>
+          YARA <span class="gradient-text-blue">Studio</span>
         </h1>
 
         <p class="studio-subtitle">
@@ -185,11 +185,22 @@ const productHighlights = [
     <div class="container">
       <div class="section-header">
         <span class="research-id">02 / Downloads</span>
-        <h2 id="downloads-heading" class="section-title">Install YARA AI Studio</h2>
+        <h2 id="downloads-heading" class="section-title">Install YARA Studio</h2>
         <p class="section-desc">
-          Download YARA Local AI Studio {release.tag} for macOS below. Installers include a ready-to-use local engine so you can run models out of the box without installing extra tools or Homebrew.
-          <a href={release.releaseUrl} target="_blank" rel="noopener noreferrer" class="release-link">View release notes ↗</a>
+          Download YARA Studio {release.tag} for macOS below. Installers include a ready-to-use local engine so you can run models out of the box without installing extra tools or Homebrew.
+          <a href="/studio/releases" class="release-link">View release notes →</a>
         </p>
+      </div>
+
+      <div class="terminal-install">
+        <div class="terminal-install-header">
+          <span class="note-label">Or Install via Terminal (macOS)</span>
+          <span class="terminal-meta">Auto-detects Apple Silicon / Intel · Verifies SHA-256</span>
+        </div>
+        <div class="terminal-cmd-row">
+          <code id="install-cmd" class="terminal-cmd">curl -fsSL https://yararesearch.com/install.sh | sh</code>
+          <button type="button" id="copy-install-cmd" class="terminal-copy-btn">Copy</button>
+        </div>
       </div>
 
       <div class="downloads-grid">
@@ -248,8 +259,8 @@ const productHighlights = [
       <div class="gatekeeper-note" role="note">
         <span class="note-label">macOS Install Note</span>
         <p>
-          Initial unsigned beta <code>.dmg</code> builds require the one-time macOS Gatekeeper approval
-          (<em>System Settings → Privacy &amp; Security → Open Anyway</em>) until Apple Developer ID signing and notarization are enabled.
+          Initial beta <code>.dmg</code> builds require the one-time macOS Gatekeeper approval
+          (<em>System Settings → Privacy &amp; Security → Open Anyway</em>).
         </p>
       </div>
     </div>
@@ -289,13 +300,28 @@ const productHighlights = [
             <span aria-hidden="true">→</span>
           </a>
           <div class="docs-callout-note">
-            <span>Note:</span> YARA Local AI Studio is an independent engineering initiative distinct from the <a href="/about">YARA Research</a> organisation.
+            <span>Note:</span> YARA Studio is an independent engineering initiative distinct from the <a href="/about">YARA Research</a> organisation.
           </div>
         </aside>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<script is:inline>
+  var copyBtn = document.getElementById('copy-install-cmd');
+  var cmdEl = document.getElementById('install-cmd');
+  if (copyBtn && cmdEl) {
+    copyBtn.addEventListener('click', function () {
+      navigator.clipboard.writeText(cmdEl.textContent.trim()).then(function () {
+        copyBtn.textContent = 'Copied';
+        setTimeout(function () {
+          copyBtn.textContent = 'Copy';
+        }, 1500);
+      });
+    });
+  }
+</script>
 
 <style>
   /* Hero */
@@ -505,6 +531,72 @@ const productHighlights = [
   }
 
   /* Downloads */
+  .terminal-install {
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: var(--color-surface);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .terminal-install-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .terminal-meta {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--color-text-muted);
+  }
+
+  .terminal-cmd-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: 3px;
+    border: 1px solid var(--color-border-subtle);
+    background: var(--color-console-bg);
+    overflow-x: auto;
+  }
+
+  .terminal-cmd {
+    flex: 1;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--color-intelligence-cyan);
+    background: transparent;
+    border: none;
+    padding: 0;
+    white-space: nowrap;
+  }
+
+  .terminal-copy-btn {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    padding: 0.3rem 0.65rem;
+    border-radius: 3px;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: border-color var(--duration-fast), color var(--duration-fast);
+  }
+
+  .terminal-copy-btn:hover {
+    border-color: var(--color-electric-blue);
+    color: var(--color-electric-blue);
+  }
+
   .downloads-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

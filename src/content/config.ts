@@ -67,9 +67,22 @@ const docsCollection = defineCollection({
   }),
 });
 
+const releasesCollection = defineCollection({
+  type: 'content',
+  schema: z.object({
+    version: z.string(),
+    tag: z.string(),
+    date: z.string(),
+    title: z.string(),
+    latest: z.boolean().optional(),
+    releaseUrl: z.string().url(),
+  }),
+});
+
 export const collections = {
   programmes: programmesCollection,
   projects: projectsCollection,
   publications: publicationsCollection,
   docs: docsCollection,
+  releases: releasesCollection,
 };

@@ -1,6 +1,6 @@
 ---
 // src/layouts/DocsLayout.astro
-// Three-column documentation layout for YARA AI Studio (/studio/docs)
+// Three-column documentation layout for YARA Studio (/studio/docs)
 // Supports live Dark / Cold Laboratory Light themes, instant search, and TOC scroll-spy.
 import type { CollectionEntry } from 'astro:content';
 import type { MarkdownHeading } from 'astro';
@@ -58,7 +58,7 @@ const searchIndex = allDocs.map((d) => ({
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <SEOHead
-      title={`${entry.data.title} | YARA AI Studio Docs`}
+      title={`${entry.data.title} | YARA Studio Docs`}
       description={entry.data.description}
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -111,7 +111,7 @@ const searchIndex = allDocs.map((d) => ({
           <div class="docs-sidebar-inner">
             <a href="/studio" class="docs-back-link">
               <span aria-hidden="true">←</span>
-              <span>YARA AI Studio</span>
+              <span>YARA Studio</span>
               <span class="docs-version-pill">{release.tag}</span>
             </a>
 
@@ -707,6 +707,11 @@ const searchIndex = allDocs.map((d) => ({
     color: var(--color-electric-blue);
     text-decoration: underline;
     text-underline-offset: 2px;
+  }
+
+  .docs-prose :global(code::before),
+  .docs-prose :global(code::after) {
+    content: none;
   }
 
   .docs-prose :global(table) {

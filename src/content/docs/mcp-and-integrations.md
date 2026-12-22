@@ -1,11 +1,11 @@
 ---
 title: MCP Server & IDE Integrations
-description: Connect external coding agents, IDEs, and Python frameworks to YARA AI Studio via MCP JSON-RPC 2.0 and OpenAI-compatible presets.
+description: Connect external coding agents, IDEs, and Python frameworks to YARA Studio via MCP JSON-RPC 2.0 and OpenAI-compatible presets.
 section: Developers
 order: 3
 ---
 
-YARA AI Studio acts both as an **MCP client** (running allowlisted tool servers inside the app) and as a **loopback MCP server** at `POST http://127.0.0.1:12345/mcp`.
+YARA Studio acts both as an **MCP client** (running allowlisted tool servers inside the app) and as a **loopback MCP server** at `POST http://127.0.0.1:12345/mcp`.
 
 ## Built-in MCP Server
 

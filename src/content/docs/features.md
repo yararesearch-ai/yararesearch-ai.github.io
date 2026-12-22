@@ -1,11 +1,11 @@
 ---
 title: Core Features
-description: Overview of the main workspaces inside YARA AI Studio—from model discovery and local RAG chat to live evaluation in Model Lab.
+description: Overview of the main workspaces inside YARA Studio—from model discovery and local RAG chat to live evaluation in Model Lab.
 section: Core Guide
 order: 1
 ---
 
-YARA AI Studio groups its workspaces into four sidebar sections: **Studio**, **Build & Eval**, **Learn**, and **System**.
+YARA Studio groups its workspaces into four sidebar sections: **Studio**, **Build & Eval**, **Learn**, and **System**.
 
 ## Discover & My Models
 
