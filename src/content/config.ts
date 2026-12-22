@@ -56,8 +56,20 @@ const publicationsCollection = defineCollection({
   }),
 });
 
+const docsCollection = defineCollection({
+  type: 'content',
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    section: z.enum(['Getting Started', 'Core Guide', 'Developers', 'Operations']),
+    order: z.number(),
+    badge: z.string().optional(),
+  }),
+});
+
 export const collections = {
   programmes: programmesCollection,
   projects: projectsCollection,
   publications: publicationsCollection,
+  docs: docsCollection,
 };

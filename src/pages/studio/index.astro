@@ -1,0 +1,674 @@
+---
+// src/pages/studio/index.astro
+// YARA Local AI Studio — Product Overview & Downloads
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const capabilities = [
+  {
+    id: '01',
+    title: 'Discover & Model Management',
+    desc: 'Hardware-aware model sizing, curated catalog browsing, GGUF metadata inspection, split-GGUF detection, and SHA-256 integrity checks.',
+    meta: 'GGUF · Local Registry',
+  },
+  {
+    id: '02',
+    title: 'Chat, RAG & Playground',
+    desc: 'Private conversations backed by local vector indexing and document RAG, sampling parameter tuning, and local speech-to-text dictation.',
+    meta: 'Offline · Zero Egress',
+  },
+  {
+    id: '03',
+    title: 'Model Lab & Live Evaluation',
+    desc: 'Standard benchmark suites, batch matrix sweeps, LLM-as-a-Judge grading, live perplexity evaluation, and hardware profile comparisons.',
+    meta: 'TTFT · tok/s · PPL',
+  },
+  {
+    id: '04',
+    title: 'Tools, MCP & Agent Workflows',
+    desc: 'Allowlisted Model Context Protocol (MCP) registry with resources, prompt templates, and user-gated local tool execution.',
+    meta: 'MCP · Sandboxed',
+  },
+  {
+    id: '05',
+    title: 'Local API Gateway & SDKs',
+    desc: 'Loopback-only HTTP gateway serving OpenAI /v1/chat/completions, Anthropic /v1/messages, /v1/embeddings, /v1/rerank, and /mcp with TypeScript and Python SDKs.',
+    meta: '127.0.0.1 · Dynamic Router',
+  },
+  {
+    id: '06',
+    title: 'Built-in Learn Module',
+    desc: 'Offline interactive tracks, zero-model parameter labs, concept atlas, hardware-filtered debug challenges, and importable JSON/Markdown lesson packs.',
+    meta: 'Offline · Self-Paced',
+  },
+];
+
+const downloads = [
+  {
+    platform: 'macOS — Apple Silicon',
+    arch: 'arm64 (M1 / M2 / M3 / M4)',
+    artifact: 'YARA-AI-Studio_1.0.0_aarch64.dmg',
+    details: 'macOS 12.0+ · Built-in local engine (Metal + CPU)',
+    status: 'Release URL pending',
+    available: 'soon',
+  },
+  {
+    platform: 'macOS — Intel',
+    arch: 'x86_64',
+    artifact: 'YARA-AI-Studio_1.0.0_x64.dmg',
+    details: 'macOS 12.0+ · Built-in local engine (CPU + Accelerate)',
+    status: 'Release URL pending',
+    available: 'soon',
+  },
+  {
+    platform: 'Windows',
+    arch: 'x64 (.msi / NSIS)',
+    artifact: 'Installer packaging configured',
+    details: 'Native desktop installer (coming later)',
+    status: 'Planned',
+    available: 'planned',
+  },
+  {
+    platform: 'Linux',
+    arch: 'x64 (.deb / AppImage)',
+    artifact: 'Package packaging configured',
+    details: 'Native desktop installer (coming later)',
+    status: 'Planned',
+    available: 'planned',
+  },
+];
+
+const productHighlights = [
+  { label: 'Data & Storage', value: '100% On-Device (Local Files & History)' },
+  { label: 'Privacy', value: 'Zero Telemetry · No Cloud Required' },
+  { label: 'Offline Mode', value: 'Full Functionality Without Internet' },
+  { label: 'Model Support', value: 'GGUF (Single & Multi-Part Split Models)' },
+  { label: 'Local Engine', value: 'Built-In (No External Setup Required)' },
+  { label: 'External Providers', value: 'Ollama · Apple MLX · OpenAI-Compatible' },
+  { label: 'API Access', value: 'Localhost Only (127.0.0.1 by Default)' },
+];
+---
+
+<BaseLayout
+  title="YARA AI Studio | Local AI Control Plane"
+  description="Discover, run, evaluate, and serve open-weights language models locally on your own hardware with zero cloud dependencies."
+>
+  <!-- Hero -->
+  <section class="studio-hero" aria-labelledby="studio-title">
+    <div class="container">
+      <div class="studio-hero-inner">
+        <div class="studio-meta-row">
+          <span class="research-id">Product · YARA Ecosystem</span>
+          <span class="status-badge status-active">v1.0.0</span>
+        </div>
+
+        <h1 id="studio-title" class="studio-title">
+          YARA <span class="gradient-text-blue">Local AI Studio</span>
+        </h1>
+
+        <p class="studio-subtitle">
+          A cross-platform desktop application and local AI control plane for
+          discovering, downloading, running, evaluating, and serving open-weights
+          language models directly on your hardware — private, offline-first, and
+          with zero silent telemetry.
+        </p>
+
+        <div class="studio-hero-actions">
+          <a href="#downloads" class="btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Download v1.0.0</span>
+          </a>
+          <a href="/studio/docs" class="btn-secondary">
+            <span>Read the Docs</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="studio-pillars" aria-label="Core principles">
+          <div class="pillar-item">
+            <span class="pillar-label">Privacy</span>
+            <span class="pillar-value">100% Local &amp; Offline-First</span>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-label">Setup</span>
+            <span class="pillar-value">Ready Out of the Box (No Homebrew)</span>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-label">API</span>
+            <span class="pillar-value">OpenAI, Anthropic &amp; MCP Compatible</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Capabilities Grid -->
+  <section id="capabilities" class="studio-section" aria-labelledby="capabilities-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="research-id">01 / Capabilities</span>
+        <h2 id="capabilities-heading" class="section-title">Everything needed to run and evaluate local models</h2>
+        <p class="section-desc">
+          Engineered for reliability, strict local privacy, and effortless offline use so model issues never disrupt your workspace or local data.
+        </p>
+      </div>
+
+      <div class="capabilities-grid">
+        {capabilities.map(({ id, title, desc, meta }) => (
+          <article class="capability-card">
+            <div class="capability-top">
+              <span class="capability-num">{id}</span>
+              <span class="capability-meta">{meta}</span>
+            </div>
+            <h3 class="capability-title">{title}</h3>
+            <p class="capability-desc">{desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Downloads -->
+  <section id="downloads" class="studio-section studio-section--alt" aria-labelledby="downloads-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="research-id">02 / Downloads</span>
+        <h2 id="downloads-heading" class="section-title">Install YARA AI Studio</h2>
+        <p class="section-desc">
+          Direct download links for v1.0.0 will be published here shortly. macOS installers include a ready-to-use local engine so you can run models out of the box without installing extra tools or Homebrew.
+        </p>
+      </div>
+
+      <div class="downloads-grid">
+        {downloads.map(({ platform, arch, artifact, details, status, available }) => (
+          <div class={`download-card ${available === 'soon' ? 'download-card--featured' : ''}`}>
+            <div class="download-header">
+              <div>
+                <h3 class="download-platform">{platform}</h3>
+                <span class="download-arch">{arch}</span>
+              </div>
+              <span class={`status-badge ${available === 'soon' ? 'status-in-review' : 'status-proposed'}`}>
+                {status}
+              </span>
+            </div>
+
+            <div class="download-artifact">
+              <code>{artifact}</code>
+            </div>
+
+            <p class="download-details">{details}</p>
+
+            <button
+              type="button"
+              class="download-btn"
+              disabled
+              aria-disabled="true"
+            >
+              <span>{available === 'soon' ? 'Download Link Coming Soon' : 'Planned Platform'}</span>
+            </button>
+          </div>
+        ))}
+      </div>
+
+      <div class="gatekeeper-note" role="note">
+        <span class="note-label">macOS Install Note</span>
+        <p>
+          Initial unsigned beta <code>.dmg</code> builds require the one-time macOS Gatekeeper approval
+          (<em>System Settings → Privacy &amp; Security → Open Anyway</em>) until Apple Developer ID signing and notarization are enabled.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy & Platform Highlights -->
+  <section class="studio-section" aria-labelledby="specs-heading">
+    <div class="container">
+      <div class="split-layout">
+        <div>
+          <span class="research-id">03 / Privacy &amp; Requirements</span>
+          <h2 id="specs-heading" class="section-title">Built for Local Privacy &amp; Control</h2>
+          <p class="section-desc">
+            Every conversation, evaluation result, model weight, and API request stays strictly on your machine with safe defaults out of the box.
+          </p>
+
+          <dl class="specs-list">
+            {productHighlights.map(({ label, value }) => (
+              <div class="spec-row">
+                <dt class="spec-label">{label}</dt>
+                <dd class="spec-value">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <aside class="docs-callout" aria-labelledby="docs-callout-heading">
+          <span class="status-badge status-active">Documentation</span>
+          <h3 id="docs-callout-heading" class="docs-callout-title">Read the YARA Studio Docs</h3>
+          <p class="docs-callout-desc">
+            Explore installation guides, core features, the local API reference
+            (<code>/v1/chat/completions</code>, <code>/v1/messages</code>, <code>/v1/embeddings</code>, <code>/v1/rerank</code>, <code>/mcp</code>),
+            TypeScript &amp; Python SDKs, and IDE integration presets.
+          </p>
+          <a href="/studio/docs" class="btn-secondary" style="width: fit-content;">
+            <span>Open Documentation</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <div class="docs-callout-note">
+            <span>Note:</span> YARA Local AI Studio is an independent engineering initiative distinct from the <a href="/about">YARA Research</a> organisation.
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .studio-hero {
+    padding-top: calc(var(--nav-height) + 4.5rem);
+    padding-bottom: 4.5rem;
+    background: var(--color-graphite);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .studio-hero-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 52rem;
+  }
+
+  .studio-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    flex-wrap: wrap;
+  }
+
+  .studio-title {
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    color: var(--color-text-primary);
+  }
+
+  .studio-subtitle {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+    max-width: 60ch;
+  }
+
+  .studio-hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    flex-wrap: wrap;
+    padding-top: 0.25rem;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 0.75rem 1.35rem;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: border-color var(--duration-fast), background var(--duration-fast), color var(--duration-fast);
+  }
+
+  .btn-primary {
+    background: var(--color-electric-blue);
+    color: #090B10;
+    border: 1px solid var(--color-electric-blue);
+  }
+
+  :global([data-theme="light"]) .btn-primary {
+    color: #FFFFFF;
+  }
+
+  .btn-primary:hover {
+    opacity: 0.92;
+  }
+
+  .btn-secondary {
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--color-electric-blue);
+    color: var(--color-electric-blue);
+  }
+
+  .studio-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--color-border);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 1rem;
+  }
+
+  .pillar-item {
+    background: var(--color-surface);
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .pillar-label {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-text-muted);
+  }
+
+  .pillar-value {
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
+
+  /* Sections */
+  .studio-section {
+    padding-block: 4.5rem;
+    background: var(--color-graphite);
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  .studio-section--alt {
+    background: var(--color-midnight-navy);
+  }
+
+  .section-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 48rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+    line-height: 1.15;
+  }
+
+  .section-desc {
+    font-size: 0.96875rem;
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+  }
+
+  /* Capabilities */
+  .capabilities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--color-border);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .capability-card {
+    background: var(--color-surface);
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .capability-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .capability-num {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-electric-blue);
+  }
+
+  .capability-meta {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+  }
+
+  .capability-title {
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
+
+  .capability-desc {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+  }
+
+  /* Downloads */
+  .downloads-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .download-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+
+  .download-card--featured {
+    border-color: rgba(91, 156, 255, 0.35);
+  }
+
+  .download-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .download-platform {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
+
+  .download-arch {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+  }
+
+  .download-artifact code {
+    font-size: 0.75rem;
+    word-break: break-all;
+  }
+
+  .download-details {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--color-text-secondary);
+    flex: 1;
+  }
+
+  .download-btn {
+    width: 100%;
+    padding: 0.65rem 1rem;
+    border-radius: 3px;
+    border: 1px solid var(--color-border);
+    background: var(--color-elevated);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    cursor: not-allowed;
+  }
+
+  .gatekeeper-note {
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-intelligence-cyan);
+    background: var(--color-surface);
+    border-radius: 3px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .note-label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-intelligence-cyan);
+  }
+
+  .gatekeeper-note p {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+  }
+
+  /* Specs & Docs Callout */
+  .split-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .specs-list {
+    margin-top: 1.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--color-surface);
+  }
+
+  .spec-row {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: 1rem;
+    padding: 0.875rem 1.25rem;
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  .spec-row:last-child {
+    border-bottom: none;
+  }
+
+  .spec-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-muted);
+  }
+
+  .spec-value {
+    font-size: 0.875rem;
+    color: var(--color-text-primary);
+    font-weight: 500;
+  }
+
+  .docs-callout {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .docs-callout-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
+
+  .docs-callout-desc {
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+  }
+
+  .docs-callout-note {
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+  }
+
+  .docs-callout-note span {
+    font-weight: 600;
+    color: var(--color-text-secondary);
+  }
+
+  .docs-callout-note a {
+    color: var(--color-electric-blue);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  @media (max-width: 1024px) {
+    .capabilities-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .split-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .studio-pillars,
+    .capabilities-grid,
+    .downloads-grid {
+      grid-template-columns: 1fr;
+    }
+    .spec-row {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+  }
+</style>

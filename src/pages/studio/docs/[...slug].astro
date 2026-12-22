@@ -1,0 +1,22 @@
+---
+// src/pages/studio/docs/[...slug].astro
+import { getCollection } from 'astro:content';
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('docs');
+  return docs
+    .filter((doc) => doc.slug !== 'introduction')
+    .map((doc) => ({
+      params: { slug: doc.slug },
+      props: { entry: doc },
+    }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await entry.render();
+---
+
+<DocsLayout entry={entry} headings={headings}>
+  <Content />
+</DocsLayout>
