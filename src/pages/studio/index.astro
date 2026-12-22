@@ -2,6 +2,7 @@
 // src/pages/studio/index.astro
 // YARA Local AI Studio — Product Overview & Downloads
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import release from '../../data/studio-release.json';
 
 const capabilities = [
   {
@@ -42,28 +43,26 @@ const capabilities = [
   },
 ];
 
-const RELEASE_BASE = 'https://github.com/yara-releases/yara-studio-releases/releases/download/v1.0.0';
-
 const downloads = [
   {
     platform: 'macOS — Apple Silicon',
     arch: 'arm64 (M1 / M2 / M3 / M4)',
-    artifact: 'YARA-AI-Studio_1.0.0_aarch64.dmg',
-    details: 'macOS 12.0+ · 23 MB · Built-in local engine (Metal + CPU)',
-    status: 'v1.0.0 Available',
+    artifact: release.downloads.aarch64.filename,
+    details: `macOS 12.0+ · ${release.downloads.aarch64.sizeMb} MB · Built-in local engine (Metal + CPU)`,
+    status: `${release.tag} Available`,
     available: 'live',
-    url: `${RELEASE_BASE}/YARA-AI-Studio_1.0.0_aarch64.dmg`,
-    sha256: 'deb508597b03e39208c3f75e4a092275714496fcf86fe49ddf373112d1c26f53',
+    url: release.downloads.aarch64.url,
+    sha256: release.downloads.aarch64.sha256,
   },
   {
     platform: 'macOS — Intel',
     arch: 'x86_64',
-    artifact: 'YARA-AI-Studio_1.0.0_x64.dmg',
-    details: 'macOS 12.0+ · 17 MB · Built-in local engine (CPU + Accelerate)',
-    status: 'v1.0.0 Available',
+    artifact: release.downloads.x64.filename,
+    details: `macOS 12.0+ · ${release.downloads.x64.sizeMb} MB · Built-in local engine (CPU + Accelerate)`,
+    status: `${release.tag} Available`,
     available: 'live',
-    url: `${RELEASE_BASE}/YARA-AI-Studio_1.0.0_x64.dmg`,
-    sha256: '09a9735d326b5bde22c89b7f172f1bb281a98ca228ff34594673bbd453479816',
+    url: release.downloads.x64.url,
+    sha256: release.downloads.x64.sha256,
   },
   {
     platform: 'Windows',
@@ -108,7 +107,7 @@ const productHighlights = [
       <div class="studio-hero-inner">
         <div class="studio-meta-row">
           <span class="research-id">Product · YARA Ecosystem</span>
-          <span class="status-badge status-active">v1.0.0</span>
+          <span class="status-badge status-active">{release.tag}</span>
         </div>
 
         <h1 id="studio-title" class="studio-title">
@@ -129,7 +128,7 @@ const productHighlights = [
               <polyline points="7 10 12 15 17 10"></polyline>
               <line x1="12" y1="15" x2="12" y2="3"></line>
             </svg>
-            <span>Download v1.0.0</span>
+            <span>Download {release.tag}</span>
           </a>
           <a href="/studio/docs" class="btn-secondary">
             <span>Read the Docs</span>
@@ -188,8 +187,8 @@ const productHighlights = [
         <span class="research-id">02 / Downloads</span>
         <h2 id="downloads-heading" class="section-title">Install YARA AI Studio</h2>
         <p class="section-desc">
-          Download YARA Local AI Studio v1.0.0 for macOS below. Installers include a ready-to-use local engine so you can run models out of the box without installing extra tools or Homebrew.
-          <a href="https://github.com/yara-releases/yara-studio-releases/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" class="release-link">View release notes ↗</a>
+          Download YARA Local AI Studio {release.tag} for macOS below. Installers include a ready-to-use local engine so you can run models out of the box without installing extra tools or Homebrew.
+          <a href={release.releaseUrl} target="_blank" rel="noopener noreferrer" class="release-link">View release notes ↗</a>
         </p>
       </div>
 
