@@ -11,12 +11,12 @@ YARA Local AI Studio is available as a native desktop app. Initial v1.0.0 releas
 
 | Platform | Architecture | Installer Artifact | Local Engine |
 | :--- | :--- | :--- | :--- |
-| **macOS (Apple Silicon)** | `arm64` (M1–M4) | `YARA-AI-Studio_1.0.0_aarch64.dmg` | Built-in (Metal + CPU) |
-| **macOS (Intel)** | `x86_64` | `YARA-AI-Studio_1.0.0_x64.dmg` | Built-in (CPU + Accelerate) |
+| **macOS (Apple Silicon)** | `arm64` (M1–M4) | [`YARA-AI-Studio_1.0.0_aarch64.dmg`](https://github.com/yara-releases/yara-studio-releases/releases/download/v1.0.0/YARA-AI-Studio_1.0.0_aarch64.dmg) | Built-in (Metal + CPU) |
+| **macOS (Intel)** | `x86_64` | [`YARA-AI-Studio_1.0.0_x64.dmg`](https://github.com/yara-releases/yara-studio-releases/releases/download/v1.0.0/YARA-AI-Studio_1.0.0_x64.dmg) | Built-in (CPU + Accelerate) |
 | **Windows** | `x64` (`.msi` / NSIS) | Planned | Coming later |
 | **Linux** | `x64` (`.deb` / `AppImage`) | Planned | Coming later |
 
-> Download URLs for v1.0.0 will be published on the [YARA AI Studio page](/studio#downloads) once release hosting is finalized.
+> View full release notes and SHA-256 checksums on the [v1.0.0 Release page](https://github.com/yara-releases/yara-studio-releases/releases/tag/v1.0.0) or on the [YARA AI Studio downloads page](/studio#downloads).
 
 ## First Launch on macOS (Gatekeeper)
 

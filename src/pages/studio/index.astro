@@ -42,22 +42,28 @@ const capabilities = [
   },
 ];
 
+const RELEASE_BASE = 'https://github.com/yara-releases/yara-studio-releases/releases/download/v1.0.0';
+
 const downloads = [
   {
     platform: 'macOS — Apple Silicon',
     arch: 'arm64 (M1 / M2 / M3 / M4)',
     artifact: 'YARA-AI-Studio_1.0.0_aarch64.dmg',
-    details: 'macOS 12.0+ · Built-in local engine (Metal + CPU)',
-    status: 'Release URL pending',
-    available: 'soon',
+    details: 'macOS 12.0+ · 23 MB · Built-in local engine (Metal + CPU)',
+    status: 'v1.0.0 Available',
+    available: 'live',
+    url: `${RELEASE_BASE}/YARA-AI-Studio_1.0.0_aarch64.dmg`,
+    sha256: 'deb508597b03e39208c3f75e4a092275714496fcf86fe49ddf373112d1c26f53',
   },
   {
     platform: 'macOS — Intel',
     arch: 'x86_64',
     artifact: 'YARA-AI-Studio_1.0.0_x64.dmg',
-    details: 'macOS 12.0+ · Built-in local engine (CPU + Accelerate)',
-    status: 'Release URL pending',
-    available: 'soon',
+    details: 'macOS 12.0+ · 17 MB · Built-in local engine (CPU + Accelerate)',
+    status: 'v1.0.0 Available',
+    available: 'live',
+    url: `${RELEASE_BASE}/YARA-AI-Studio_1.0.0_x64.dmg`,
+    sha256: '09a9735d326b5bde22c89b7f172f1bb281a98ca228ff34594673bbd453479816',
   },
   {
     platform: 'Windows',
@@ -66,6 +72,8 @@ const downloads = [
     details: 'Native desktop installer (coming later)',
     status: 'Planned',
     available: 'planned',
+    url: null,
+    sha256: null,
   },
   {
     platform: 'Linux',
@@ -74,6 +82,8 @@ const downloads = [
     details: 'Native desktop installer (coming later)',
     status: 'Planned',
     available: 'planned',
+    url: null,
+    sha256: null,
   },
 ];
 
@@ -178,19 +188,20 @@ const productHighlights = [
         <span class="research-id">02 / Downloads</span>
         <h2 id="downloads-heading" class="section-title">Install YARA AI Studio</h2>
         <p class="section-desc">
-          Direct download links for v1.0.0 will be published here shortly. macOS installers include a ready-to-use local engine so you can run models out of the box without installing extra tools or Homebrew.
+          Download YARA Local AI Studio v1.0.0 for macOS below. Installers include a ready-to-use local engine so you can run models out of the box without installing extra tools or Homebrew.
+          <a href="https://github.com/yara-releases/yara-studio-releases/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" class="release-link">View release notes ↗</a>
         </p>
       </div>
 
       <div class="downloads-grid">
-        {downloads.map(({ platform, arch, artifact, details, status, available }) => (
-          <div class={`download-card ${available === 'soon' ? 'download-card--featured' : ''}`}>
+        {downloads.map(({ platform, arch, artifact, details, status, available, url, sha256 }) => (
+          <div class={`download-card ${available === 'live' ? 'download-card--featured' : ''}`}>
             <div class="download-header">
               <div>
                 <h3 class="download-platform">{platform}</h3>
                 <span class="download-arch">{arch}</span>
               </div>
-              <span class={`status-badge ${available === 'soon' ? 'status-in-review' : 'status-proposed'}`}>
+              <span class={`status-badge ${available === 'live' ? 'status-active' : 'status-proposed'}`}>
                 {status}
               </span>
             </div>
@@ -201,14 +212,36 @@ const productHighlights = [
 
             <p class="download-details">{details}</p>
 
-            <button
-              type="button"
-              class="download-btn"
-              disabled
-              aria-disabled="true"
-            >
-              <span>{available === 'soon' ? 'Download Link Coming Soon' : 'Planned Platform'}</span>
-            </button>
+            {sha256 && (
+              <div class="download-sha">
+                <span class="download-sha-label">SHA-256</span>
+                <code class="download-sha-value">{sha256}</code>
+              </div>
+            )}
+
+            {url ? (
+              <a
+                href={url}
+                class="download-btn download-btn--live"
+                rel="noopener noreferrer"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Download .dmg</span>
+              </a>
+            ) : (
+              <button
+                type="button"
+                class="download-btn"
+                disabled
+                aria-disabled="true"
+              >
+                <span>Planned Platform</span>
+              </button>
+            )}
           </div>
         ))}
       </div>
@@ -526,6 +559,41 @@ const productHighlights = [
     flex: 1;
   }
 
+  .release-link {
+    color: var(--color-electric-blue);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    margin-left: 0.35rem;
+    white-space: nowrap;
+  }
+
+  .download-sha {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.55rem 0.7rem;
+    border-radius: 3px;
+    border: 1px solid var(--color-border-subtle);
+    background: var(--color-console-bg);
+  }
+
+  .download-sha-label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .download-sha-value {
+    font-size: 0.6875rem;
+    word-break: break-all;
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: var(--color-text-secondary);
+  }
+
   .download-btn {
     width: 100%;
     padding: 0.65rem 1rem;
@@ -538,6 +606,28 @@ const productHighlights = [
     font-weight: 500;
     letter-spacing: 0.04em;
     cursor: not-allowed;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-decoration: none;
+  }
+
+  .download-btn--live {
+    background: var(--color-electric-blue);
+    border-color: var(--color-electric-blue);
+    color: #090B10;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity var(--duration-fast);
+  }
+
+  :global([data-theme="light"]) .download-btn--live {
+    color: #FFFFFF;
+  }
+
+  .download-btn--live:hover {
+    opacity: 0.9;
   }
 
   .gatekeeper-note {
