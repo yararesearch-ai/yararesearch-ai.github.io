@@ -363,6 +363,14 @@ const searchIndex = allDocs.map((d) => ({
         });
       }
     </script>
+    {import.meta.env.PROD && (
+      <script
+        is:inline
+        type="module"
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "85c20b8be9ca47198e9505a56e019317"}'
+      ></script>
+    )}
   </body>
 </html>
 

@@ -1,6 +1,6 @@
 ---
 title: Core Features
-description: Overview of the main workspaces inside YARA Studio—from model discovery and local RAG chat to live evaluation in Model Lab.
+description: Overview of the main workspaces inside YARA Studio - from model discovery and local RAG chat to live evaluation in Model Lab.
 section: Core Guide
 order: 1
 ---

@@ -30,7 +30,7 @@ macOS `.dmg` installers ship with a built-in local engine, so no Homebrew or sep
 
 | Control | Default Behavior |
 | :--- | :--- |
-| **Telemetry** | Disabled — zero external analytics or prompt uploads |
+| **Telemetry** | Disabled - zero external analytics or prompt uploads |
 | **API Bind Address** | `127.0.0.1` (local device only) |
 | **External Tools / MCP** | Allowlisted and gated behind explicit user approval |
 | **Network Node Probes** | Strictly opt-in; zero automatic LAN scanning |
@@ -38,4 +38,4 @@ macOS `.dmg` installers ship with a built-in local engine, so no Homebrew or sep
 
 ## Reporting Issues
 
-Include your OS version, hardware specs (RAM/unified memory), active model filename and quantization, and any error message shown in the app—omitting any private prompt text.
+Include your OS version, hardware specs (RAM/unified memory), active model filename and quantization, and any error message shown in the app - omitting any private prompt text.

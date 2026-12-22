@@ -37,7 +37,7 @@ Initial beta `.dmg` builds display a macOS Gatekeeper warning on first launch.
 
 ## Zero-Setup Local Engine
 
-macOS installers include a ready-to-use local inference engine—no Homebrew or extra command-line packages are required. If you already have an existing local runtime installed on your system (such as Ollama or another compatible tool), YARA can connect to or use it automatically.
+macOS installers include a ready-to-use local inference engine - no Homebrew or extra command-line packages are required. If you already have an existing local runtime installed on your system (such as Ollama or another compatible tool), YARA can connect to or use it automatically.
 
 ## Local Data Folder
 
