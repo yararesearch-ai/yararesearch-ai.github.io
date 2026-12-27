@@ -17,9 +17,10 @@ YARA Studio groups its workspaces into four sidebar sections: **Studio**, **Buil
 ## Chat & Playground
 
 - **Private Local Chat:** Multi-turn conversations saved locally with streaming responses, token/second speed readouts, and a context-aware **Continue** button.
-- **Air-Gapped RAG:** Index local documents into collections and retrieve relevant context completely offline.
+- **Air-Gapped RAG w/ Retrieval Rank Trace:** Index local documents into collections and retrieve relevant context completely offline — inspecting vector rank, lexical rank, and final hybrid score inside Chat's Sources drawer.
+- **Persona, Guardrails, Feedback & Forking:** Select any Persona (Rules + Skills + Guardrails), inspect the live **Context X-Ray** bar and **Execution Trace** waterfall, rate turns (`👍/👎`) into Eval/SFT/DPO JSONL datasets, or **Fork** any assistant message to replay with a different setup.
 - **Voice Dictation & TTS:** Local microphone dictation (macOS permissions requested only when used) and voice synthesis testing.
-- **Playground:** Fine-grained controls including temperature, `top_p`, `repeat_penalty`, max tokens, and custom system prompts.
+- **Playground:** Fine-grained controls including temperature, `top_p`, `repeat_penalty`, max tokens, custom system prompts, and **per-column A/B/C Persona comparison** with execution traces.
 
 ## Model Lab
 
@@ -35,10 +36,14 @@ Model Lab runs **live measurements** directly against your loaded local models:
 
 - **1-Click MCP Registry:** Add and manage allowlisted external MCP servers supporting tools, resources, and prompt templates.
 - **Approval-Gated Execution:** Every tool invocation stays behind explicit user approval.
-- **Visual Agent Workflows:** Chain prompts, document search, and approved tools inside a repeatable local workflow runner.
+- **Visual Agent Workflows:** Chain prompts, document search, and approved tools inside a repeatable local workflow runner — including 3 built-in multi-agent patterns (**Router**, **Planner → Worker → Critic**, and **Parallel Map-Reduce**).
+
+## Agents & Safety Lab
+
+See the dedicated [Agents & Safety Lab](/studio/docs/agents-and-safety) guide covering layered **Rules (`AGENTS.md`)**, progressive-disclosure **Skills (`SKILL.md`)**, **Personas**, **Guardrails**, **Agent Memory**, declarative **Lifecycle Hooks**, **Scoped Tool Permissions & Circuit Breakers**, **10-probe Red-Teaming**, **Snapshots & Diffs**, **Feedback → Eval/SFT/DPO Flywheel**, and portable **`.yara-pack`** bundles.
 
 ## Enterprise & Diagnostics
 
-- **Policy Profiles:** Export and import governance policies, license compliance checks, and audit logs.
+- **Policy Profiles:** Export and import governance policies, license compliance checks, and scrollable audit logs with pinned headers.
 - **Runtime Inventory:** View detected local, external, and optional inference engines.
 - **Compute Node Monitor:** Opt-in health checks for user-configured external `/v1/models` endpoints with bounded timeouts and zero automatic network scanning.

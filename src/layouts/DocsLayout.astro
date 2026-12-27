@@ -248,7 +248,7 @@ const searchIndex = allDocs.map((d) => ({
         var q = query.trim().toLowerCase();
         if (!q) {
           resultsEl.hidden = true;
-          resultsEl.innerHTML = '';
+          resultsEl.replaceChildren();
           return;
         }
         var matches = searchIndex.filter(function (item) {
@@ -258,25 +258,31 @@ const searchIndex = allDocs.map((d) => ({
             item.section.toLowerCase().includes(q)
           );
         });
+        resultsEl.replaceChildren();
         if (matches.length === 0) {
-          resultsEl.innerHTML = '<div class="docs-search-empty">No matching pages.</div>';
+          var empty = document.createElement('div');
+          empty.className = 'docs-search-empty';
+          empty.textContent = 'No matching pages.';
+          resultsEl.appendChild(empty);
         } else {
-          resultsEl.innerHTML = matches
-            .map(function (m) {
-              return (
-                '<a class="docs-search-result" href="' +
-                m.href +
-                '">' +
-                '<span class="docs-search-result-section">' +
-                m.section +
-                '</span>' +
-                '<span class="docs-search-result-title">' +
-                m.title +
-                '</span>' +
-                '</a>'
-              );
-            })
-            .join('');
+          matches.forEach(function (m) {
+            var link = document.createElement('a');
+            link.className = 'docs-search-result';
+            var safeHref = typeof m.href === 'string' && m.href.startsWith('/') && !m.href.startsWith('//') ? m.href : '#';
+            link.setAttribute('href', safeHref);
+
+            var secSpan = document.createElement('span');
+            secSpan.className = 'docs-search-result-section';
+            secSpan.textContent = String(m.section || '');
+
+            var titleSpan = document.createElement('span');
+            titleSpan.className = 'docs-search-result-title';
+            titleSpan.textContent = String(m.title || '');
+
+            link.appendChild(secSpan);
+            link.appendChild(titleSpan);
+            resultsEl.appendChild(link);
+          });
         }
         resultsEl.hidden = false;
       }

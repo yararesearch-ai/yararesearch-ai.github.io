@@ -64,7 +64,7 @@ trap cleanup EXIT INT TERM
 
 say "Installing YARA Studio $TAG for macOS ($ARCH_LABEL)..."
 say "Downloading $DMG_FILE..."
-curl -fL --progress-bar "$DMG_URL" -o "$DMG_PATH" || fail "Download failed."
+curl --proto '=https' --tlsv1.2 -fL --progress-bar "$DMG_URL" -o "$DMG_PATH" || fail "Download failed."
 
 say "Verifying SHA-256 checksum..."
 ACTUAL_SHA256="$(shasum -a 256 "$DMG_PATH" | awk '{print $1}')"
@@ -75,7 +75,7 @@ say "Checksum verified."
 
 mkdir -p "$MOUNT_DIR"
 say "Mounting installer image..."
-hdiutil attach "$DMG_PATH" -mountpoint "$MOUNT_DIR" -nobrowse -quiet || fail "Failed to mount disk image."
+hdiutil attach "$DMG_PATH" -mountpoint "$MOUNT_DIR" -readonly -nobrowse -noidme -quiet || fail "Failed to mount disk image."
 
 APP_SRC=""
 for candidate in "$MOUNT_DIR/YARA Studio.app" "$MOUNT_DIR/YARA AI Studio.app"; do
@@ -98,13 +98,27 @@ if [ ! -w "$INSTALL_DIR" ]; then
 fi
 
 DEST_APP="$INSTALL_DIR/$APP_NAME"
+STAGE_APP="$INSTALL_DIR/.${APP_NAME}.new.$$"
+BACKUP_APP="$INSTALL_DIR/.${APP_NAME}.bak.$$"
+rm -rf "$STAGE_APP" "$BACKUP_APP"
+
+say "Copying $APP_NAME to $INSTALL_DIR (atomic staging)..."
+ditto "$APP_SRC" "$STAGE_APP" || { rm -rf "$STAGE_APP"; fail "Failed to copy $APP_NAME into $INSTALL_DIR."; }
+
 if [ -d "$DEST_APP" ]; then
-  say "Replacing existing $DEST_APP..."
-  rm -rf "$DEST_APP"
+  say "Swapping existing $DEST_APP..."
+  mv "$DEST_APP" "$BACKUP_APP" || { rm -rf "$STAGE_APP"; fail "Failed to move existing app aside."; }
 fi
 
-say "Copying $APP_NAME to $INSTALL_DIR..."
-ditto "$APP_SRC" "$DEST_APP" || fail "Failed to copy $APP_NAME into $INSTALL_DIR."
+if mv "$STAGE_APP" "$DEST_APP"; then
+  rm -rf "$BACKUP_APP"
+else
+  if [ -d "$BACKUP_APP" ]; then
+    mv "$BACKUP_APP" "$DEST_APP" || true
+  fi
+  rm -rf "$STAGE_APP"
+  fail "Failed to activate new $APP_NAME."
+fi
 
 say ""
 say "Installed: $DEST_APP ($TAG)"
