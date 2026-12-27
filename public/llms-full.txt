@@ -168,7 +168,22 @@ YARA Research may evolve into a formally constituted research organisation, inst
 
 ---
 
-## 4. Entity Provenance & Verification
+## 4. Open-Source Repositories
+
+### KAHOLA (`kahola`)
+- **Subtitle:** Reasoning, Verification & Test-Time Compute Research Harness
+- **Repository:** https://github.com/yararesearch-ai/Kahola
+- **Category:** Research Frameworks
+- **Status:** Active (`v0.1.0`)
+- **Language / Stack:** Rust (Edition 2021, `tokio`, `serde`, `clap`, `sha2`) + optional Python 3 HTTP sidecars
+- **License:** Apache-2.0
+- **Aligned Programmes:** `P01` (Intelligence & Reasoning), `P06` (AI Safety, Evaluation & Governance)
+- **Summary:** A lightweight, Rust-first open research harness for studying inference-time reasoning and test-time compute. Centers on the Verifier Arena, caching candidate trajectories once (SHA-256 keyed JSONL) so rule, step-arithmetic, GenPRM, HTTP sidecar, sandboxed tool, and ensemble verifiers can be benchmarked head-to-head on identical rollouts with anti-leak boundaries, 8 search/selection strategies, reproducible manifests, standalone HTML reports, and RLVR JSONL export.
+- **Offline Quickstart:** `cargo run -- run configs/verifier_arena.toml`
+
+---
+
+## 5. Entity Provenance & Verification
 
 - **Website:** https://yararesearch.com/
 - **Sitemap:** https://yararesearch.com/sitemap.xml

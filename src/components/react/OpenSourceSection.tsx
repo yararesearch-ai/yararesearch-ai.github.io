@@ -1,38 +1,6 @@
 // src/components/react/OpenSourceSection.tsx
 // Section 7 on Homepage: Open research. Reproducible engineering.
-
-const REPOSITORIES = [
-  {
-    name: 'beyond-agentic-benchmarks',
-    category: 'Benchmarks',
-    description: 'Comparative evaluation harness for deterministic workflows vs autonomous agent loops on structured enterprise tasks.',
-    status: 'In Development',
-    statusType: 'active',
-    language: 'Python',
-    license: 'Apache-2.0',
-    link: 'https://github.com/yararesearch-ai',
-  },
-  {
-    name: 'lightweight-ai-runtime',
-    category: 'Research Frameworks',
-    description: 'Experimental modular execution runtime providing state-machine orchestration, permission boundaries, and context efficiency.',
-    status: 'Initial Prototype',
-    statusType: 'active',
-    language: 'TypeScript / Rust',
-    license: 'MIT',
-    link: 'https://github.com/yararesearch-ai',
-  },
-  {
-    name: 'local-intelligence-toolkit',
-    category: 'Research Utilities',
-    description: 'Reference implementations for quantized local model routing, adaptive context selection, and constrained decoding.',
-    status: 'Planned',
-    statusType: 'proposed',
-    language: 'Python / C++',
-    license: 'Apache-2.0',
-    link: 'https://github.com/yararesearch-ai',
-  },
-];
+import { OPEN_SOURCE_REPOS } from '../../data/open-source';
 
 export default function OpenSourceSection() {
   return (
@@ -61,7 +29,7 @@ export default function OpenSourceSection() {
 
         {/* Repository Cards Grid */}
         <div className="os-grid" role="list">
-          {REPOSITORIES.map((repo) => (
+          {OPEN_SOURCE_REPOS.map((repo) => (
             <article key={repo.name} className="os-card" role="listitem">
               <div className="os-card-header">
                 <span className="os-category-tag">{repo.category}</span>
@@ -166,7 +134,7 @@ export default function OpenSourceSection() {
 
         .os-grid {
           display: grid;
-          grid-template-columns: repeat(3, 1fr);
+          grid-template-columns: repeat(2, 1fr);
           gap: 1.25rem;
         }
 

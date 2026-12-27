@@ -1,6 +1,9 @@
 ---
 // src/pages/open-source/index.astro
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { OPEN_SOURCE_CATEGORIES, OPEN_SOURCE_REPOS } from '../../data/open-source';
+
+const publishedRepos = OPEN_SOURCE_REPOS.filter((repo) => repo.published);
 ---
 
 <BaseLayout
@@ -32,29 +35,121 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     </div>
   </div>
 
-  <!-- Categories -->
-  <section class="page-section" aria-label="Open source categories">
+  <!-- Active Repositories & Categories -->
+  <section class="page-section" aria-label="Open source repositories and categories">
     <div class="container">
-      <div class="os-categories">
-        {[
-          { label: 'Research Frameworks', desc: 'Reusable frameworks developed during research projects', count: 0 },
-          { label: 'Experimental Implementations', desc: 'Code produced during experiments and prototyping', count: 0 },
-          { label: 'Benchmarks', desc: 'Evaluation harnesses and benchmark datasets', count: 0 },
-          { label: 'Datasets', desc: 'Research datasets and curated data collections', count: 0 },
-          { label: 'Research Utilities', desc: 'Tools that support research activities', count: 0 },
-          { label: 'Developer Tools', desc: 'Tools released for the broader developer community', count: 0 },
-        ].map(({ label, desc, count }) => (
-          <div class="os-category">
-            <div class="os-cat-header">
-              <h2 class="os-cat-title">{label}</h2>
-              <span class="os-cat-count">{count} repos</span>
-            </div>
-            <p class="os-cat-desc">{desc}</p>
-            <div class="os-cat-empty">
-              <span>Repositories will appear here as research progresses.</span>
-            </div>
+      {publishedRepos.length > 0 && (
+        <div class="os-featured">
+          <h2 class="section-heading">Active Repositories</h2>
+          <div class="featured-list">
+            {publishedRepos.map((repo) => (
+              <article class="featured-card">
+                <div class="featured-top">
+                  <div class="featured-meta">
+                    <span class="research-id">{repo.category}</span>
+                    <span class={`status-badge status-${repo.statusType}`}>{repo.status}</span>
+                  </div>
+                  <a
+                    href={repo.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="repo-cta"
+                  >
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+                    </svg>
+                    {repo.link.replace('https://github.com/', '')} ↗
+                  </a>
+                </div>
+
+                <div class="featured-heading">
+                  <h3 class="featured-title">
+                    <a href={repo.link} target="_blank" rel="noopener noreferrer">
+                      {repo.title}
+                    </a>
+                  </h3>
+                  {repo.subtitle && <p class="featured-subtitle">{repo.subtitle}</p>}
+                </div>
+
+                <p class="featured-desc">{repo.description}</p>
+
+                {repo.highlights && repo.highlights.length > 0 && (
+                  <ul class="featured-highlights" aria-label={`${repo.title} highlights`}>
+                    {repo.highlights.map((item) => (
+                      <li class="highlight-chip">{item}</li>
+                    ))}
+                  </ul>
+                )}
+
+                {repo.quickstart && (
+                  <div class="featured-quickstart">
+                    <span class="quickstart-label">Offline Quickstart</span>
+                    <code class="quickstart-cmd">{repo.quickstart}</code>
+                  </div>
+                )}
+
+                <div class="featured-footer">
+                  <div class="featured-tech">
+                    <span class="tech-stack">
+                      <span class="tech-dot" aria-hidden="true"></span>
+                      {repo.language}
+                    </span>
+                    <span class="license-badge">{repo.license}</span>
+                  </div>
+
+                  {repo.programmes && repo.programmes.length > 0 && (
+                    <div class="programme-links" aria-label="Aligned research programmes">
+                      {repo.programmes.map((prog) => (
+                        <a href={prog.href} class="programme-link">
+                          {prog.label}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </article>
+            ))}
           </div>
-        ))}
+        </div>
+      )}
+
+      <h2 class="section-heading">Categories</h2>
+      <div class="os-categories">
+        {OPEN_SOURCE_CATEGORIES.map(({ label, desc }) => {
+          const categoryRepos = publishedRepos.filter((repo) => repo.category === label);
+          const count = categoryRepos.length;
+
+          return (
+            <div class="os-category">
+              <div class="os-cat-header">
+                <h3 class="os-cat-title">{label}</h3>
+                <span class="os-cat-count">{count} {count === 1 ? 'repo' : 'repos'}</span>
+              </div>
+              <p class="os-cat-desc">{desc}</p>
+              {count > 0 ? (
+                <ul class="os-cat-list">
+                  {categoryRepos.map((repo) => (
+                    <li>
+                      <a
+                        href={repo.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="os-cat-repo-link"
+                      >
+                        <span class="os-cat-repo-name">{repo.name}</span>
+                        <span class="os-cat-repo-meta">{repo.language} · {repo.license} ↗</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div class="os-cat-empty">
+                  <span>Repositories will appear here as research progresses.</span>
+                </div>
+              )}
+            </div>
+          );
+        })}
       </div>
 
       <!-- Open source principles -->
@@ -124,13 +219,227 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   }
 
   .github-link:hover {
-    border-color: rgba(255,255,255,0.2);
-    background: rgba(255,255,255,0.04);
+    border-color: var(--color-electric-blue);
+    background: var(--color-surface);
   }
 
   .page-section {
     padding-block: 4rem;
     background: var(--color-graphite);
+  }
+
+  .section-heading {
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--color-text-primary);
+    margin-bottom: 1.25rem;
+  }
+
+  /* Featured / Active Repositories */
+  .os-featured {
+    margin-bottom: 4rem;
+  }
+
+  .featured-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .featured-card {
+    padding: 2rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    transition: border-color 0.2s;
+  }
+
+  .featured-card:hover {
+    border-color: rgba(91, 156, 255, 0.35);
+  }
+
+  .featured-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .featured-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .repo-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-electric-blue);
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    background: var(--color-elevated);
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+
+  .repo-cta:hover {
+    border-color: var(--color-electric-blue);
+  }
+
+  .featured-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .featured-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+  }
+
+  .featured-title a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .featured-title a:hover {
+    color: var(--color-electric-blue);
+  }
+
+  .featured-subtitle {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--color-text-muted);
+  }
+
+  .featured-desc {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+    max-width: 74ch;
+  }
+
+  .featured-highlights {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .highlight-chip {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--color-text-secondary);
+    padding: 0.3rem 0.65rem;
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    background: var(--color-midnight-navy);
+  }
+
+  .featured-quickstart {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    background: var(--color-console-bg);
+  }
+
+  .quickstart-label {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .quickstart-cmd {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--color-intelligence-cyan);
+    background: none;
+    border: none;
+    padding: 0;
+    overflow-x: auto;
+  }
+
+  .featured-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  .featured-tech {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+
+  .tech-stack {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--color-text-muted);
+  }
+
+  .tech-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-intelligence-cyan);
+  }
+
+  .license-badge {
+    color: var(--color-text-muted);
+    background: var(--color-elevated);
+    padding: 0.15rem 0.45rem;
+    border-radius: 2px;
+    border: 1px solid var(--color-border-subtle);
+  }
+
+  .programme-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .programme-link {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    padding: 0.25rem 0.55rem;
+    border: 1px solid var(--color-border);
+    border-radius: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .programme-link:hover {
+    color: var(--color-electric-blue);
+    border-color: var(--color-electric-blue);
   }
 
   /* Categories */
@@ -179,11 +488,49 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     color: var(--color-text-secondary);
   }
 
+  .os-cat-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .os-cat-repo-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    background: var(--color-midnight-navy);
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+
+  .os-cat-repo-link:hover {
+    border-color: var(--color-electric-blue);
+  }
+
+  .os-cat-repo-name {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
+
+  .os-cat-repo-meta {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--color-electric-blue);
+    white-space: nowrap;
+  }
+
   .os-cat-empty {
     padding: 1rem;
     border: 1px dashed var(--color-border);
     border-radius: 3px;
-    background: rgba(255,255,255,0.01);
+    background: var(--color-midnight-navy);
   }
 
   .os-cat-empty span {
@@ -234,6 +581,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   }
 
   @media (max-width: 768px) {
+    .featured-card {
+      padding: 1.375rem;
+    }
+
     .os-categories, .principles-grid {
       grid-template-columns: 1fr;
     }
