@@ -5,7 +5,7 @@ section: Core Guide
 order: 1
 ---
 
-YARA Studio groups its workspaces into four sidebar sections: **Studio**, **Build & Eval**, **Learn**, and **System**. Top-bar **Back / Forward** history buttons (`Cmd/Ctrl + [` and `Cmd/Ctrl + ]`) let you step smoothly across screens after jumping between labs, help chips, and workspaces.
+YARA Studio groups its workspaces into four sidebar sections: **Studio**, **Build & Eval**, **Learn**, and **System**. Top-bar **Back / Forward** history buttons (`Cmd/Ctrl + [` and `Cmd/Ctrl + ]`) let you step smoothly across screens after jumping between labs, help chips, and workspaces, and an interactive **Studio Tour** helps first-time users explore key controls.
 
 ## Device Safety Gate & Learning Mode Only
 
@@ -21,18 +21,19 @@ If the OS memory probe cannot be verified, Studio warns gently instead of falsel
 ## Discover & My Models
 
 - **Hardware-Aware Recommendations:** Automatically sizes candidate models against your detected RAM, unified/GPU memory, and available disk space.
-- **Model Assistant:** Offline assistant that recommends models from the catalog and your installed library based on what you want to do.
+- **Model Assistant:** Offline assistant with a progressive 4-step local analysis strip, calm word-burst reveal (**Skip** + `prefers-reduced-motion`), and staggered candidate cards recommending models from the catalog and your installed library.
 - **GGUF Inspection & Integrity:** Inspects model metadata, detects multi-part split GGUFs (`-00001-of-00004.gguf`), and verifies fail-closed SHA-256 checksums.
 - **External Providers:** Connect an existing Ollama instance, opt-in networked compute nodes, or OpenAI-compatible endpoints without moving weights.
 
 ## Chat & Playground
 
 - **Private Local Chat:** Multi-turn conversations saved locally in SQLite with streaming responses, token/second speed readouts, automatic internal loopback worker authentication (zero user API keys required for local models), and a context-aware **Continue** button.
-- **Right-Side Knowledge Base Pane:** Open **Local RAG & Knowledge Base** as a slide-over right-side pane (matching **Trace** and **Sources**) with `Documents`, `Collections`, `Test Search`, **Weighted 70/30** vs. **RRF (`k=60`)** ranking, and retrieval rank trace.
+- **Right-Side Knowledge Base & Workspace Folders Panes:** Open **Local RAG & Knowledge Base** as a slide-over right-side pane (matching **Trace** and **Sources**) with `Documents`, `Collections`, `Test Search`, **Weighted 70/30** vs. **RRF (`k=60`)** ranking, and retrieval rank trace. Open **Folders** to attach capability-scoped local folders (`mount://<id>/<path>`) with built-in secret denylists (`.env*`, `*.pem`, `.ssh/**`), `@mount://` autocomplete, per-mount write toggles (`Create`, `Edit`, `Move / Rename`, `Delete`), **Staged Change Plans**, atomic apply, and a **1-click non-Git Undo Journal** (ADR-070).
+- **Slash Commands & Smart Artifact Canvas:** Trigger quick actions right from the chat composer with slash commands, and view generated code/HTML/SVG in the **Smart Split / Overlay Artifact Canvas** (automatically collapses **Sessions** on wider viewports, with two-step `Esc` handling).
 - **Configuration Modal:** Open **Prompting & Inference Parameters** (presets, system prompt, temperature, max tokens, and strict JSON Schema) in a centered modal matching the **Voice Settings** modal.
-- **Persona, Guardrails, Feedback & Forking:** Select any Persona (Rules + Skills + Guardrails), inspect the live **Context X-Ray** bar (with KV prefix cache-break markers and **Compress History**), open the **Execution Trace** waterfall (with **Export OTLP**), rate turns into Eval/SFT/DPO JSONL datasets, or **Fork** any assistant message.
+- **Persona, Guardrails, Feedback & Forking:** Select any Persona (Rules + Skills + Guardrails), inspect the live **Context X-Ray** bar (with KV prefix cache-break markers, workspace token tracking, and **Compress History**), open the **Execution Trace** waterfall (with **Export OTLP**), rate turns into Eval/SFT/DPO JSONL datasets, or **Fork** any assistant message.
 - **Voice Dictation & TTS:** Local microphone dictation (macOS permissions requested only when used) and voice synthesis testing.
-- **Playground:** Fine-grained controls including temperature, `top_p`, `repeat_penalty`, max tokens, custom system prompts, and **per-column A/B/C Persona comparison** with execution traces.
+- **Playground:** Fine-grained controls including temperature, `top_p`, `repeat_penalty`, max tokens, custom system prompts, **Prompt Template Library** (with **Others** filter chip), and **per-column A/B/C Persona comparison** with execution traces.
 
 ## Model Lab
 
@@ -47,7 +48,7 @@ Model Lab runs **live measurements** directly against your loaded local models:
 
 ## Tools, MCP & Workflows
 
-- **1-Click MCP Registry:** Add and manage allowlisted external MCP servers supporting tools, resources, and prompt templates.
+- **1-Click MCP Registry & Custom Entries:** Add, edit, and manage allowlisted external MCP servers (Stdio or live HTTP/SSE JSON-RPC 2.0 with Args/Env JSON and masked secrets) plus standalone declarative `local-custom` tools/resources/prompts persisted in SQLite (Schema v19).
 - **Async Sandboxed Execution & Schema Pinning:** Tool calls, Dynamic Tool Loading, Schema Linting, and SHA-256 rug-pull pinning run off the UI thread with responsive `Loader2` button spinners.
 - **Visual Agent Workflows:** Chain prompts, document search, `Verify` nodes, `Reduce / Vote` reducers, and approved tools with SQLite crash-proof checkpoints, conditional branching, and 4 built-in patterns (**Router**, **Planner -> Worker -> Critic**, **Parallel Map-Reduce**, and **Dual-LLM Quarantine**).
 

@@ -21,7 +21,7 @@ Read and experiment with **15 curated foundational and frontier AI papers** (inc
 ### Three-Mode Learning Flow
 
 1. **Discover Shelf:** Filter papers by track, tier, and host RAM fit.
-2. **Guided Paper Reader:** Distilled breakdown, honest **Cluster vs. Laptop** note explaining what scales down cleanly, research lineage, interactive **Math Decoder**, persistent SQLite Markdown notes, **Local Tutor** integration, and a **Source** button that opens the exact paper in your default browser.
+2. **Guided Paper Reader:** Distilled breakdown, honest **Cluster vs. Laptop** note explaining what scales down cleanly, research lineage, interactive **Math Decoder**, a bespoke animated **Visual Mechanism** SVG card right below Math Decoder (for all 15 papers plus a fallback overview for custom packs, paced calmly at 5 seconds per stage with clickable stage dots, Play/Pause, Light/Dark parity, and `prefers-reduced-motion` support), persistent SQLite Markdown notes, **Local Tutor** integration, and a **Source** button that opens the exact paper in your default browser. Opening any paper or toggling between **Guided Reader** and **Do the Lab** automatically scrolls to the top of the page.
 3. **Do the Lab:** Hands-on exercises with a 3-stage hint ladder, reference solution, and production caveats:
    - **Tier 0 (Zero-Model):** Exact-math deterministic simulations (no GPU or weights required).
    - **Tier 1 (Local Model):** One-click **Playground** presets using your loaded local model.

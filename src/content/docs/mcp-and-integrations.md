@@ -19,6 +19,8 @@ Server name: `yara-local-ai-studio` · Supported JSON-RPC methods: `initialize`,
 | `yara_generate` | Generate text with the currently loaded local model | `prompt` (required), `max_tokens`, `temperature` |
 | `yara_search_rag` | Hybrid vector + lexical search over local RAG collections | `query` (required), `collection_id`, `top_k` |
 | `yara_hardware_telemetry` | Return live CPU, memory, swap, disk, and pressure metrics | *(none)* |
+| `ws_tree` / `ws_glob` / `ws_search` / `ws_read` | Capability-scoped folder browsing & reading across attached `mount://` folders (respects secret denylists & `.gitignore`) | `mount_id`, `path` / `pattern` / `query` |
+| `ws_propose_patch` / `ws_propose_file_ops` | Stage transactional Change Plans with SHA-256 locks, diff preview, atomic apply, and 1-click non-Git Undo Journal (requires write permission toggle) | `mount_id`, `path`, patch / ops |
 
 ### Exposed Resources
 
@@ -32,7 +34,7 @@ Server name: `yara-local-ai-studio` · Supported JSON-RPC methods: `initialize`,
 ```bash
 curl http://127.0.0.1:12345/mcp \
   -H "Content-Type: application/json" \
-  -H "Authorization: Bearer yara-local-key" \
+  -H "Authorization: Bearer <YOUR_YARA_API_KEY>" \
   -d '{
     "jsonrpc": "2.0",
     "id": 1,
@@ -43,6 +45,12 @@ curl http://127.0.0.1:12345/mcp \
     }
   }'
 ```
+
+## Standalone Custom MCP Entries & Live SSE Discovery (Schema v19)
+
+- **Local Declarative Entries (`local-custom`):** Define custom MCP **Tools**, **Resources**, and **Prompts** directly in **Tools & MCP** (persisted in SQLite). Declarative local tools are clearly labeled **Template / Mock Tool** with a quick link to register a real MCP server when you need live APIs, databases, or executable code.
+- **Live SSE Client (`McpSseClient`):** Connect remote or local HTTP/SSE MCP servers using JSON-RPC 2.0 (`tools/*`, `resources/*`, `prompts/*`). Strictly enforces HTTPS or loopback HTTP only, rejects embedded URL credentials, blocks link-local/metadata SSRF hosts, disables redirects, caps responses at 2 MB, and times out after 5 seconds.
+- **Server Management & Secret Hygiene:** Edit registered MCP servers in place, configure **Arguments (JSON array)** and **Environment Variables (JSON object)**, and store secrets in your OS vault (returned masked as `••••••••` over IPC and preserved cleanly on re-save).
 
 ## IDE & Framework Presets
 
@@ -58,7 +66,7 @@ Add to `~/.continue/config.json`:
       "provider": "openai",
       "model": "local-model",
       "apiBase": "http://127.0.0.1:12345/v1",
-      "apiKey": "yara-local-key"
+      "apiKey": "<YOUR_YARA_API_KEY>"
     }
   ]
 }
@@ -70,7 +78,7 @@ Open **Cursor Settings → Models** and configure:
 
 ```text
 Base URL: http://127.0.0.1:12345/v1
-API Key:  yara-local-key
+API Key:  <YOUR_YARA_API_KEY>
 Model:    default (or loaded artifact display name)
 ```
 
@@ -81,7 +89,7 @@ from openai import OpenAI
 
 client = OpenAI(
     base_url="http://127.0.0.1:12345/v1",
-    api_key="yara-local-key",
+    api_key="<YOUR_YARA_API_KEY>",
 )
 
 response = client.chat.completions.create(
