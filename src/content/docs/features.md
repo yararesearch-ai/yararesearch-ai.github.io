@@ -1,24 +1,36 @@
 ---
 title: Core Features
-description: Overview of the main workspaces inside YARA Studio - from model discovery and local RAG chat to live evaluation in Model Lab.
+description: Overview of the main workspaces inside YARA Studio - from hardware-safe startup and local RAG chat to live evaluation, AI Research, and Hex-Node achievements.
 section: Core Guide
 order: 1
 ---
 
-YARA Studio groups its workspaces into four sidebar sections: **Studio**, **Build & Eval**, **Learn**, and **System**.
+YARA Studio groups its workspaces into four sidebar sections: **Studio**, **Build & Eval**, **Learn**, and **System**. Top-bar **Back / Forward** history buttons (`Cmd/Ctrl + [` and `Cmd/Ctrl + ]`) let you step smoothly across screens after jumping between labs, help chips, and workspaces.
+
+## Device Safety Gate & Learning Mode Only
+
+Before loading or downloading models, Studio evaluates your machine 100% locally across 4 protective tiers:
+
+- **Ready:** Full Studio access with continuous live RAM monitoring before every model load.
+- **Lightweight Only (6-10 GB RAM):** Guides you toward compact 1B-2B quantized models and blocks oversized loads that would freeze your OS.
+- **Temporarily Busy:** Pauses model loading when capable hardware is low on live free RAM (`< 2.5 GiB` or critical pressure) so your open apps stay safe.
+- **Unsupported (`< 6 GB RAM`, `< 2 cores`, `32-bit OS`, or `< 6 GB free disk`):** Displays a calm, frosted-glass **Device Safety Check** modal with plain-English checks, **Check Again** timestamped status feedback, **Close Studio**, and **Open Learning Mode Only** (pauses local AI while keeping **Learn**, **AI Research**, **Achievements**, **AI Glossary**, **Settings**, and **Diagnostics** open).
+
+If the OS memory probe cannot be verified, Studio warns gently instead of falsely locking you out.
 
 ## Discover & My Models
 
 - **Hardware-Aware Recommendations:** Automatically sizes candidate models against your detected RAM, unified/GPU memory, and available disk space.
 - **Model Assistant:** Offline assistant that recommends models from the catalog and your installed library based on what you want to do.
-- **GGUF Inspection & Integrity:** Inspects model metadata, detects multi-part split GGUFs (`-00001-of-00004.gguf`), and verifies SHA-256 checksums.
+- **GGUF Inspection & Integrity:** Inspects model metadata, detects multi-part split GGUFs (`-00001-of-00004.gguf`), and verifies fail-closed SHA-256 checksums.
 - **External Providers:** Connect an existing Ollama instance, opt-in networked compute nodes, or OpenAI-compatible endpoints without moving weights.
 
 ## Chat & Playground
 
-- **Private Local Chat:** Multi-turn conversations saved locally with streaming responses, token/second speed readouts, and a context-aware **Continue** button.
-- **Air-Gapped RAG w/ Retrieval Rank Trace:** Index local documents into collections and retrieve relevant context completely offline — inspecting vector rank, lexical rank, and final hybrid score inside Chat's Sources drawer.
-- **Persona, Guardrails, Feedback & Forking:** Select any Persona (Rules + Skills + Guardrails), inspect the live **Context X-Ray** bar and **Execution Trace** waterfall, rate turns (`👍/👎`) into Eval/SFT/DPO JSONL datasets, or **Fork** any assistant message to replay with a different setup.
+- **Private Local Chat:** Multi-turn conversations saved locally in SQLite with streaming responses, token/second speed readouts, automatic internal loopback worker authentication (zero user API keys required for local models), and a context-aware **Continue** button.
+- **Right-Side Knowledge Base Pane:** Open **Local RAG & Knowledge Base** as a slide-over right-side pane (matching **Trace** and **Sources**) with `Documents`, `Collections`, `Test Search`, **Weighted 70/30** vs. **RRF (`k=60`)** ranking, and retrieval rank trace.
+- **Configuration Modal:** Open **Prompting & Inference Parameters** (presets, system prompt, temperature, max tokens, and strict JSON Schema) in a centered modal matching the **Voice Settings** modal.
+- **Persona, Guardrails, Feedback & Forking:** Select any Persona (Rules + Skills + Guardrails), inspect the live **Context X-Ray** bar (with KV prefix cache-break markers and **Compress History**), open the **Execution Trace** waterfall (with **Export OTLP**), rate turns into Eval/SFT/DPO JSONL datasets, or **Fork** any assistant message.
 - **Voice Dictation & TTS:** Local microphone dictation (macOS permissions requested only when used) and voice synthesis testing.
 - **Playground:** Fine-grained controls including temperature, `top_p`, `repeat_penalty`, max tokens, custom system prompts, and **per-column A/B/C Persona comparison** with execution traces.
 
@@ -28,22 +40,25 @@ Model Lab runs **live measurements** directly against your loaded local models:
 
 1. **Standard Suites:** Real time-to-first-token (TTFT), tok/s, total duration, and latency percentiles (`p50`, `p90`, `p99`).
 2. **Batch Matrix Sweep:** Compare multiple prompts or models side by side.
-3. **LLM-as-a-Judge:** Structured rubric grading of candidate outputs.
-4. **Live Perplexity:** Measures actual perplexity against a local GGUF file on disk (with automatic CPU fallback when needed). The 7-quant comparison table beneath it is clearly labeled as a theoretical estimate.
-5. **Runtime Profile Benchmarking:** Compare performance settings (attention, cache quantization, context length, batch size, and memory loading) and automatically restore your original profile afterward.
+3. **LLM-as-a-Judge & Calibration:** Structured rubric grading plus agreement %, P/R/F1, and Cohen's kappa against your local feedback.
+4. **Reliability (`pass@k` / `pass^k`):** Multi-trial consistency evaluation (3-30 runs) plus the headless **`yara-eval`** CLI for CI gates.
+5. **Live Perplexity:** Measures actual perplexity against a local GGUF file on disk (with automatic CPU fallback when needed).
+6. **Runtime Profile Benchmarking:** Compare performance settings and automatically restore your original profile afterward.
 
 ## Tools, MCP & Workflows
 
 - **1-Click MCP Registry:** Add and manage allowlisted external MCP servers supporting tools, resources, and prompt templates.
-- **Approval-Gated Execution:** Every tool invocation stays behind explicit user approval.
-- **Visual Agent Workflows:** Chain prompts, document search, and approved tools inside a repeatable local workflow runner — including 3 built-in multi-agent patterns (**Router**, **Planner → Worker → Critic**, and **Parallel Map-Reduce**).
+- **Async Sandboxed Execution & Schema Pinning:** Tool calls, Dynamic Tool Loading, Schema Linting, and SHA-256 rug-pull pinning run off the UI thread with responsive `Loader2` button spinners.
+- **Visual Agent Workflows:** Chain prompts, document search, `Verify` nodes, `Reduce / Vote` reducers, and approved tools with SQLite crash-proof checkpoints, conditional branching, and 4 built-in patterns (**Router**, **Planner -> Worker -> Critic**, **Parallel Map-Reduce**, and **Dual-LLM Quarantine**).
 
-## Agents & Safety Lab
+## Agents, Safety, Research & Achievements
 
-See the dedicated [Agents & Safety Lab](/studio/docs/agents-and-safety) guide covering layered **Rules (`AGENTS.md`)**, progressive-disclosure **Skills (`SKILL.md`)**, **Personas**, **Guardrails**, **Agent Memory**, declarative **Lifecycle Hooks**, **Scoped Tool Permissions & Circuit Breakers**, **10-probe Red-Teaming**, **Snapshots & Diffs**, **Feedback → Eval/SFT/DPO Flywheel**, and portable **`.yara-pack`** bundles.
+- See [Agents & Safety Lab](/studio/docs/agents-and-safety) covering Waves A-E (Rules, Skills, Personas, Guardrails, Memory, Hooks, Permissions, 14-probe Red-Teaming, Lethal Trifecta Radar, Autonomy L0-L4, Snapshots, Feedback Flywheel, and `.yara-pack`).
+- See [AI Research & Achievements](/studio/docs/research-and-achievements) covering the 15-paper offline Research module, Tier 0/1/2 scale-down labs, custom research packs, and YARA Hex-Node badges.
 
 ## Enterprise & Diagnostics
 
-- **Policy Profiles:** Export and import governance policies, license compliance checks, and scrollable audit logs with pinned headers.
-- **Runtime Inventory:** View detected local, external, and optional inference engines.
+- **Policy Profiles:** Edit policies in place or clone as custom profiles, export/import governance bundles, enforce license compliance checks, and inspect scrollable audit logs with pinned headers.
+- **Device Compatibility & Runtime Inventory:** Displays plain-English RAM/CPU/storage checks and friendly runtime source labels (e.g., *Bundled runtime*, *Managed local runtime*, *System runtime*) without exposing raw local filesystem paths.
 - **Compute Node Monitor:** Opt-in health checks for user-configured external `/v1/models` endpoints with bounded timeouts and zero automatic network scanning.
+- **Safe External Browser Links:** Research **Source**, Update, About, Markdown, Discover token, and loopback `/health` links launch directly in your default system browser via strict URL validation.
