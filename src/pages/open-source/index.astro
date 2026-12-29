@@ -1,592 +1,1570 @@
 ---
 // src/pages/open-source/index.astro
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { OPEN_SOURCE_CATEGORIES, OPEN_SOURCE_REPOS } from '../../data/open-source';
+import {
+  OPEN_SOURCE_CATEGORIES,
+  OPEN_SOURCE_PRINCIPLES,
+  OPEN_SOURCE_REPOS,
+  RESERVED_ELEMENT_SLOTS,
+} from '../../data/open-source';
 
-const publishedRepos = OPEN_SOURCE_REPOS.filter((repo) => repo.published);
+const categoryMap = new Map(OPEN_SOURCE_CATEGORIES.map((c) => [c.label, c]));
+const publishedCount = OPEN_SOURCE_REPOS.filter((r) => r.published).length;
+const roadmapCount = OPEN_SOURCE_REPOS.filter((r) => !r.published).length;
+const totalSlots = OPEN_SOURCE_REPOS.length + RESERVED_ELEMENT_SLOTS.length;
+
+const row1Repos = OPEN_SOURCE_REPOS.slice(0, 4);
+const row2Repos = OPEN_SOURCE_REPOS.slice(4, 9);
+const row2SlotCount = Math.max(0, 5 - row2Repos.length);
+const row2Slots = RESERVED_ELEMENT_SLOTS.slice(0, row2SlotCount);
+const row3Slots = RESERVED_ELEMENT_SLOTS.slice(row2SlotCount, row2SlotCount + 5);
+
+const getCategoryCount = (label: string) =>
+  OPEN_SOURCE_REPOS.filter((r) => r.category === label).length +
+  RESERVED_ELEMENT_SLOTS.filter((s) => s.category === label).length;
+
+const getCategoryActiveCount = (label: string) =>
+  OPEN_SOURCE_REPOS.filter((r) => r.category === label).length;
 ---
 
 <BaseLayout
   title="Open Source | YARA Research"
-  description="Open-source research repositories, frameworks, benchmarks and research tools from YARA Research."
+  description="Periodic table of YARA Research open-source repositories, frameworks, benchmarks, datasets, and tools."
 >
-  <div class="page-hero">
-    <div class="container">
-      <div class="page-hero-inner">
-        <span class="research-id">Open Source</span>
-        <h1 class="page-title">Open research. Reproducible engineering.</h1>
-        <p class="page-subtitle">
-          YARA Research releases open-source implementations, benchmarks, datasets
-          and research tools alongside its published work. Reproducibility is a
-          core research requirement, not an afterthought.
-        </p>
+  <section class="os-page" aria-labelledby="os-heading">
+    <div class="os-shell">
+      <!-- Compact Header -->
+      <header class="os-header">
+        <div class="os-header-left">
+          <div class="os-kicker">
+            <span>YARA RESEARCH</span>
+            <span aria-hidden="true">·</span>
+            <span>OPEN SOURCE MATRIX</span>
+            <span aria-hidden="true">·</span>
+            <span>PERIODIC TABLE OF REPOSITORIES</span>
+          </div>
+          <h1 id="os-heading" class="os-title">
+            The Periodic Table of Open Source
+          </h1>
+          <p class="os-subtitle">
+            Reproducible frameworks, benchmarks, datasets, and research tools indexed by domain,
+            release status, and license. Click any active or roadmap element to inspect details.
+          </p>
+        </div>
+
         <a
           href="https://github.com/yararesearch-ai"
           target="_blank"
           rel="noopener noreferrer"
-          class="github-link"
+          class="os-gh-btn"
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
           </svg>
-          View on GitHub
+          GitHub Org ↗
         </a>
-      </div>
-    </div>
-  </div>
+      </header>
 
-  <!-- Active Repositories & Categories -->
-  <section class="page-section" aria-label="Open source repositories and categories">
-    <div class="container">
-      {publishedRepos.length > 0 && (
-        <div class="os-featured">
-          <h2 class="section-heading">Active Repositories</h2>
-          <div class="featured-list">
-            {publishedRepos.map((repo) => (
-              <article class="featured-card">
-                <div class="featured-top">
-                  <div class="featured-meta">
-                    <span class="research-id">{repo.category}</span>
-                    <span class={`status-badge status-${repo.statusType}`}>{repo.status}</span>
-                  </div>
-                  <a
-                    href={repo.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="repo-cta"
-                  >
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
-                    </svg>
-                    {repo.link.replace('https://github.com/', '')} ↗
-                  </a>
-                </div>
+      <!-- Unified Legend / Category Filter Bar (replaces redundant Categories section) -->
+      <div class="pt-legend" role="toolbar" aria-label="Filter repositories by category">
+        <div class="pt-legend-items">
+          <button
+            type="button"
+            class="legend-pill is-active"
+            data-filter="all"
+            aria-pressed="true"
+          >
+            <span>All</span>
+            <span class="legend-count">({totalSlots})</span>
+          </button>
 
-                <div class="featured-heading">
-                  <h3 class="featured-title">
-                    <a href={repo.link} target="_blank" rel="noopener noreferrer">
-                      {repo.title}
-                    </a>
-                  </h3>
-                  {repo.subtitle && <p class="featured-subtitle">{repo.subtitle}</p>}
-                </div>
-
-                <p class="featured-desc">{repo.description}</p>
-
-                {repo.highlights && repo.highlights.length > 0 && (
-                  <ul class="featured-highlights" aria-label={`${repo.title} highlights`}>
-                    {repo.highlights.map((item) => (
-                      <li class="highlight-chip">{item}</li>
-                    ))}
-                  </ul>
-                )}
-
-                {repo.quickstart && (
-                  <div class="featured-quickstart">
-                    <span class="quickstart-label">Offline Quickstart</span>
-                    <code class="quickstart-cmd">{repo.quickstart}</code>
-                  </div>
-                )}
-
-                <div class="featured-footer">
-                  <div class="featured-tech">
-                    <span class="tech-stack">
-                      <span class="tech-dot" aria-hidden="true"></span>
-                      {repo.language}
-                    </span>
-                    <span class="license-badge">{repo.license}</span>
-                  </div>
-
-                  {repo.programmes && repo.programmes.length > 0 && (
-                    <div class="programme-links" aria-label="Aligned research programmes">
-                      {repo.programmes.map((prog) => (
-                        <a href={prog.href} class="programme-link">
-                          {prog.label}
-                        </a>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
+          {OPEN_SOURCE_CATEGORIES.map((cat) => (
+            <button
+              type="button"
+              class={`legend-pill accent-${cat.accent}`}
+              data-filter={cat.label}
+              aria-pressed="false"
+              title={cat.desc}
+            >
+              <span class="legend-dot" aria-hidden="true"></span>
+              <span class="legend-label">{cat.shortLabel}</span>
+              <span class="legend-count">
+                ({getCategoryActiveCount(cat.label)}/{getCategoryCount(cat.label)})
+              </span>
+            </button>
+          ))}
         </div>
-      )}
 
-      <h2 class="section-heading">Categories</h2>
-      <div class="os-categories">
-        {OPEN_SOURCE_CATEGORIES.map(({ label, desc }) => {
-          const categoryRepos = publishedRepos.filter((repo) => repo.category === label);
-          const count = categoryRepos.length;
+        <div class="pt-legend-summary" aria-label="Repository inventory summary">
+          <span class="summary-dot" aria-hidden="true"></span>
+          <span>{publishedCount} Active · {roadmapCount} Roadmap</span>
+        </div>
+      </div>
 
+      <!-- Periodic Table Matrix (6 columns) -->
+      <div class="pt-grid" id="periodic-grid">
+        <!-- Row 1: 4 Active/Roadmap Elements + Element Anatomy Legend (span 2) -->
+        {row1Repos.map((repo) => {
+          const cat = categoryMap.get(repo.category)!;
           return (
-            <div class="os-category">
-              <div class="os-cat-header">
-                <h3 class="os-cat-title">{label}</h3>
-                <span class="os-cat-count">{count} {count === 1 ? 'repo' : 'repos'}</span>
+            <button
+              type="button"
+              class={`el-tile accent-${cat.accent} ${repo.published ? 'is-published' : 'is-roadmap'}`}
+              data-category={repo.category}
+              data-repo-trigger={repo.name}
+              aria-haspopup="dialog"
+              aria-label={`Inspect ${repo.title} (${repo.status}, ${repo.category})`}
+            >
+              <div class="el-top">
+                <span class="el-num">{repo.atomicNumber}</span>
+                <span class={`el-tag ${repo.published ? 'is-live' : ''}`}>{repo.tag}</span>
               </div>
-              <p class="os-cat-desc">{desc}</p>
-              {count > 0 ? (
-                <ul class="os-cat-list">
-                  {categoryRepos.map((repo) => (
-                    <li>
-                      <a
-                        href={repo.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="os-cat-repo-link"
-                      >
-                        <span class="os-cat-repo-name">{repo.name}</span>
-                        <span class="os-cat-repo-meta">{repo.language} · {repo.license} ↗</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <div class="os-cat-empty">
-                  <span>Repositories will appear here as research progresses.</span>
+
+              <div class="el-body">
+                <span class="el-symbol" aria-hidden="true">{repo.symbol}</span>
+                <div class="el-info">
+                  <span class="el-name">{repo.displayTitle}</span>
+                  <span class="el-cat">{cat.shortLabel}</span>
                 </div>
-              )}
+              </div>
+
+              <div class="el-bottom">
+                <span class="el-stack">{repo.shortStack}</span>
+                <span class="el-license">{repo.license}</span>
+              </div>
+            </button>
+          );
+        })}
+
+        <!-- Element Anatomy Key Card (span 2) -->
+        <aside class="el-anatomy" aria-label="Periodic element schema legend">
+          <div class="anatomy-head">
+            <span class="anatomy-title">ELEMENT ANATOMY</span>
+            <span class="anatomy-meta">5-Field Schema</span>
+          </div>
+          <div class="anatomy-content">
+            <div class="anatomy-mini" aria-hidden="true">
+              <div class="mini-top">
+                <span>#01</span>
+                <span class="mini-pill">TAG</span>
+              </div>
+              <div class="mini-symbol">Sy</div>
+              <div class="mini-bottom">Stack</div>
+            </div>
+            <dl class="anatomy-key">
+              <div>
+                <dt>Top</dt>
+                <dd>Index # &amp; Release Status</dd>
+              </div>
+              <div>
+                <dt>Center</dt>
+                <dd>2-Letter Symbol, Name &amp; Domain</dd>
+              </div>
+              <div>
+                <dt>Bottom</dt>
+                <dd>Primary Stack &amp; License</dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+
+        <!-- Row 2: Overflow Active/Roadmap Elements + Reserved Slots + Releases Stat Callout -->
+        {row2Repos.map((repo) => {
+          const cat = categoryMap.get(repo.category)!;
+          return (
+            <button
+              type="button"
+              class={`el-tile accent-${cat.accent} ${repo.published ? 'is-published' : 'is-roadmap'}`}
+              data-category={repo.category}
+              data-repo-trigger={repo.name}
+              aria-haspopup="dialog"
+              aria-label={`Inspect ${repo.title} (${repo.status}, ${repo.category})`}
+            >
+              <div class="el-top">
+                <span class="el-num">{repo.atomicNumber}</span>
+                <span class={`el-tag ${repo.published ? 'is-live' : ''}`}>{repo.tag}</span>
+              </div>
+
+              <div class="el-body">
+                <span class="el-symbol" aria-hidden="true">{repo.symbol}</span>
+                <div class="el-info">
+                  <span class="el-name">{repo.displayTitle}</span>
+                  <span class="el-cat">{cat.shortLabel}</span>
+                </div>
+              </div>
+
+              <div class="el-bottom">
+                <span class="el-stack">{repo.shortStack}</span>
+                <span class="el-license">{repo.license}</span>
+              </div>
+            </button>
+          );
+        })}
+
+        {row2Slots.map((slot) => {
+          const cat = categoryMap.get(slot.category)!;
+          return (
+            <div
+              class={`el-tile el-reserved accent-${cat.accent}`}
+              data-category={slot.category}
+              aria-label={`Slot ${slot.atomicNumber}: Reserved for ${slot.category}`}
+            >
+              <div class="el-top">
+                <span class="el-num">{slot.atomicNumber}</span>
+                <span class="el-tag is-reserved">RESERVED</span>
+              </div>
+
+              <div class="el-body">
+                <span class="el-symbol el-symbol-muted" aria-hidden="true">{cat.symbol}</span>
+                <div class="el-info">
+                  <span class="el-name el-name-muted">{slot.label}</span>
+                  <span class="el-cat">{cat.shortLabel}</span>
+                </div>
+              </div>
+
+              <div class="el-bottom">
+                <span class="el-stack-muted">Awaiting release</span>
+                <span class="el-license-muted">—</span>
+              </div>
             </div>
           );
         })}
-      </div>
 
-      <!-- Open source principles -->
-      <div class="os-principles">
-        <h2 class="principles-title">Open Source Principles</h2>
-        <div class="principles-grid">
-          {[
-            { title: 'Apache 2.0 or MIT licensing', desc: 'Research software is released under permissive licences wherever possible.' },
-            { title: 'Reproducibility first', desc: 'Code includes instructions to reproduce research results, not only run the software.' },
-            { title: 'No star-chasing', desc: 'We release code when it is ready and useful, not to maximise GitHub stars.' },
-            { title: 'Honest documentation', desc: 'Limitations and known issues are documented clearly alongside capabilities.' },
-          ].map(({ title, desc }) => (
-            <div class="principle-card">
-              <h3 class="principle-title">{title}</h3>
-              <p class="principle-desc">{desc}</p>
+        <aside class="el-callout accent-blue" aria-label="Release progress summary">
+          <span class="callout-label">PUBLIC RELEASES</span>
+          <span class="callout-value">{publishedCount} / {totalSlots}</span>
+          <span class="callout-note">
+            {roadmapCount} prototypes &amp; benchmarks in pipeline
+          </span>
+        </aside>
+
+        <!-- Row 3: 5 Reserved Slots + Standards Callout -->
+        {row3Slots.map((slot) => {
+          const cat = categoryMap.get(slot.category)!;
+          return (
+            <div
+              class={`el-tile el-reserved accent-${cat.accent}`}
+              data-category={slot.category}
+              aria-label={`Slot ${slot.atomicNumber}: Reserved for ${slot.category}`}
+            >
+              <div class="el-top">
+                <span class="el-num">{slot.atomicNumber}</span>
+                <span class="el-tag is-reserved">RESERVED</span>
+              </div>
+
+              <div class="el-body">
+                <span class="el-symbol el-symbol-muted" aria-hidden="true">{cat.symbol}</span>
+                <div class="el-info">
+                  <span class="el-name el-name-muted">{slot.label}</span>
+                  <span class="el-cat">{cat.shortLabel}</span>
+                </div>
+              </div>
+
+              <div class="el-bottom">
+                <span class="el-stack-muted">Awaiting release</span>
+                <span class="el-license-muted">—</span>
+              </div>
             </div>
-          ))}
-        </div>
+          );
+        })}
+
+        <aside class="el-callout accent-emerald" aria-label="Licensing and reproducibility standard">
+          <span class="callout-label">OPEN STANDARD</span>
+          <span class="callout-value callout-value--sm">Apache · MIT</span>
+          <span class="callout-note">
+            Offline-reproducible configs &amp; SHA-256 manifests
+          </span>
+        </aside>
+
+        <!-- Row 4: Integrated Governance / Principles Strip (span 6) -->
+        <aside class="el-governance" aria-label="Open Source Principles">
+          <div class="gov-head">
+            <span class="gov-title">OPEN SOURCE PRINCIPLES &amp; RELEASE STANDARDS</span>
+            <span class="gov-meta">YARA Research Charter · Article VI</span>
+          </div>
+          <div class="gov-grid">
+            {OPEN_SOURCE_PRINCIPLES.map((p) => (
+              <div class="gov-item">
+                <span class="gov-item-title">{p.id}. {p.title}</span>
+                <span class="gov-item-desc">{p.desc}</span>
+              </div>
+            ))}
+          </div>
+        </aside>
       </div>
     </div>
+
+    <!-- Native Accessible Modal Inspector for each Element -->
+    {OPEN_SOURCE_REPOS.map((repo) => {
+      const cat = categoryMap.get(repo.category)!;
+      const dialogId = `repo-dialog-${repo.name}`;
+      const titleId = `repo-title-${repo.name}`;
+      const cmdId = `repo-cmd-${repo.name}`;
+
+      return (
+        <dialog
+          id={dialogId}
+          class={`repo-dialog accent-${cat.accent}`}
+          closedby="any"
+          aria-labelledby={titleId}
+        >
+          <div class="dialog-inner">
+            <div class="dialog-head">
+              <div class="dialog-element-badge" aria-hidden="true">
+                <span class="dialog-num">{repo.atomicNumber}</span>
+                <span class="dialog-sym">{repo.symbol}</span>
+              </div>
+              <div class="dialog-title-wrap">
+                <div class="dialog-meta-row">
+                  <span class="dialog-cat">{repo.category}</span>
+                  <span class={`el-tag ${repo.published ? 'is-live' : ''}`}>{repo.status}</span>
+                </div>
+                <h1 id={titleId} class="dialog-title">{repo.title}</h1>
+                {repo.subtitle && <p class="dialog-subtitle">{repo.subtitle}</p>}
+              </div>
+              <form method="dialog" class="dialog-close-form">
+                <button type="submit" class="dialog-close" aria-label={`Close ${repo.title} details`} autofocus>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M18 6L6 18M6 6l12 12" />
+                  </svg>
+                </button>
+              </form>
+            </div>
+
+            <p class="dialog-desc">{repo.description}</p>
+
+            {repo.highlights && repo.highlights.length > 0 && (
+              <ul class="dialog-highlights" aria-label={`${repo.title} capabilities`}>
+                {repo.highlights.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            )}
+
+            {repo.quickstart && (
+              <div class="dialog-quickstart">
+                <span class="qs-label">Quickstart</span>
+                <div class="qs-row">
+                  <pre class="qs-pre"><code id={cmdId}>{repo.quickstart}</code></pre>
+                  <span class="copy">
+                    <button
+                      type="button"
+                      class="copy-button"
+                      command="--copy"
+                      commandfor={cmdId}
+                      aria-label={`Copy ${repo.title} quickstart command`}
+                    >
+                      <svg class="icon-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                      </svg>
+                      <svg class="icon-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                        <path d="M20 6L9 17l-5-5" />
+                      </svg>
+                    </button>
+                    <span class="tip" role="status"></span>
+                  </span>
+                </div>
+              </div>
+            )}
+
+            <dl class="dialog-specs">
+              <div>
+                <dt>Stack</dt>
+                <dd>{repo.language}</dd>
+              </div>
+              <div>
+                <dt>License</dt>
+                <dd>{repo.license}</dd>
+              </div>
+              <div>
+                <dt>Availability</dt>
+                <dd>{repo.published ? 'Public on GitHub' : 'Pre-release / Roadmap'}</dd>
+              </div>
+            </dl>
+
+            <div class="dialog-footer">
+              <div class="dialog-programmes">
+                {repo.programmes?.map((prog) => (
+                  <a href={prog.href} class="prog-link">{prog.label}</a>
+                ))}
+              </div>
+              <a
+                href={repo.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="dialog-repo-btn"
+              >
+                {repo.published ? repo.link.replace('https://github.com/', '') : 'yararesearch-ai'} ↗
+              </a>
+            </div>
+          </div>
+        </dialog>
+      );
+    })}
   </section>
 </BaseLayout>
 
+<script is:inline>
+  // Category filter spotlight (keeps matrix geometry intact)
+  (function () {
+    const pills = document.querySelectorAll('.legend-pill[data-filter]');
+    const grid = document.getElementById('periodic-grid');
+    if (!pills.length || !grid) return;
+
+    const elements = grid.querySelectorAll('[data-category]');
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const filter = pill.getAttribute('data-filter') || 'all';
+        pills.forEach((p) => {
+          const active = p === pill;
+          p.classList.toggle('is-active', active);
+          p.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        elements.forEach((el) => {
+          const cat = el.getAttribute('data-category');
+          const matches = filter === 'all' || cat === filter;
+          el.classList.toggle('is-dimmed', !matches);
+          el.classList.toggle('is-highlighted', filter !== 'all' && matches);
+        });
+      });
+    });
+
+    // Element inspector dialogs
+    document.querySelectorAll('[data-repo-trigger]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const name = btn.getAttribute('data-repo-trigger');
+        const dialog = name && document.getElementById('repo-dialog-' + name);
+        if (dialog && typeof dialog.showModal === 'function') {
+          dialog.showModal();
+        }
+      });
+    });
+
+    // Reset returnValue on close & Safari light-dismiss fallback for closedby="any"
+    const supportsClosedBy = 'closedBy' in HTMLDialogElement.prototype;
+    const isOutside = (e, dialog) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+
+    document.querySelectorAll('dialog.repo-dialog').forEach((dialog) => {
+      dialog.addEventListener('close', () => {
+        dialog.returnValue = '';
+      });
+      if (!supportsClosedBy) {
+        let pressedOutside = false;
+        dialog.addEventListener('pointerdown', (e) => {
+          pressedOutside = isOutside(e, dialog);
+        });
+        dialog.addEventListener('pointerup', (e) => {
+          if (pressedOutside && isOutside(e, dialog)) dialog.close();
+        });
+      }
+    });
+
+    // Copy button handler using Invoker Commands with fallback
+    const timers = new WeakMap();
+    let lastMessage = '';
+
+    function legacyCopy(text) {
+      const previousFocus = document.activeElement;
+      const field = Object.assign(document.createElement('textarea'), { value: text });
+      field.setAttribute('readonly', '');
+      field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+      document.body.append(field);
+      field.select();
+      try {
+        return document.execCommand('copy');
+      } finally {
+        field.remove();
+        previousFocus && previousFocus.focus && previousFocus.focus({ preventScroll: true });
+      }
+    }
+
+    function report(button, ok) {
+      const tip = button.nextElementSibling;
+      if (!tip) return;
+      clearTimeout(timers.get(button));
+      button.removeAttribute('data-copied');
+      button.removeAttribute('data-failed');
+      let message = ok ? 'Copied' : 'Copy failed';
+      if (message === lastMessage) message += '\u00A0';
+      lastMessage = message;
+      tip.textContent = '';
+      void button.offsetWidth;
+      button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+      requestAnimationFrame(() => {
+        tip.textContent = message;
+      });
+      timers.set(
+        button,
+        setTimeout(() => {
+          button.removeAttribute('data-copied');
+          button.removeAttribute('data-failed');
+          tip.textContent = '';
+        }, 2000)
+      );
+    }
+
+    async function copyTarget(button, target) {
+      const text = target.innerText ? target.innerText.trim() : '';
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        report(button, true);
+      } catch {
+        report(button, legacyCopy(text));
+      }
+    }
+
+    if ('CommandEvent' in window) {
+      document.addEventListener(
+        'command',
+        (event) => {
+          if (event.command === '--copy') copyTarget(event.source, event.target);
+        },
+        true
+      );
+    } else {
+      document.addEventListener('click', (event) => {
+        if (event.defaultPrevented) return;
+        const button = event.target.closest('button[command="--copy"]');
+        if (!button) return;
+        const target = document.getElementById(button.getAttribute('commandfor'));
+        if (target) copyTarget(button, target);
+      });
+    }
+  })();
+</script>
+
 <style>
-  .page-hero {
-    padding-top: calc(var(--nav-height) + 4rem);
+  /* --- Category Accent Tokens (Dark Theme default) ------------------------ */
+  .os-page {
+    --cat-blue: #5B9CFF;
+    --cat-violet: #A78BFA;
+    --cat-cyan: #22D3EE;
+    --cat-emerald: #34D399;
+    --cat-amber: #FBBF24;
+    --cat-rose: #FB7185;
+    --accent-soft-mix: 12%;
+    --border-soft-mix: 34%;
+
+    padding-top: calc(var(--nav-height) + 2.5rem);
     padding-bottom: 4rem;
     background: var(--color-graphite);
-    border-bottom: 1px solid var(--color-border);
+    min-height: calc(100svh - var(--nav-height));
   }
 
-  .page-hero-inner {
+  :global([data-theme="light"]) .os-page,
+  :global(html.light) .os-page {
+    --cat-blue: #1D4ED8;
+    --cat-violet: #6D28D9;
+    --cat-cyan: #0E7490;
+    --cat-emerald: #047857;
+    --cat-amber: #B45309;
+    --cat-rose: #BE123C;
+    --accent-soft-mix: 9%;
+    --border-soft-mix: 38%;
+  }
+
+  .accent-blue { --el-accent: var(--cat-blue); }
+  .accent-violet { --el-accent: var(--cat-violet); }
+  .accent-cyan { --el-accent: var(--cat-cyan); }
+  .accent-emerald { --el-accent: var(--cat-emerald); }
+  .accent-amber { --el-accent: var(--cat-amber); }
+  .accent-rose { --el-accent: var(--cat-rose); }
+
+  .os-shell {
+    width: 100%;
+    max-width: 82rem;
+    margin-inline: auto;
+    padding-inline: var(--space-container);
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
-    max-width: 54ch;
   }
 
-  .page-title {
-    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  /* --- Compact Header ----------------------------------------------------- */
+  .os-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    padding-bottom: 0.25rem;
+  }
+
+  .os-header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    max-width: 64ch;
+  }
+
+  .os-kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-electric-blue);
+  }
+
+  .os-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
     font-weight: 700;
-    letter-spacing: -0.025em;
-    color: var(--color-text-primary);
+    letter-spacing: -0.03em;
     line-height: 1.1;
+    color: var(--color-text-primary);
   }
 
-  .page-subtitle {
-    font-size: 1rem;
-    line-height: 1.65;
+  .os-subtitle {
+    font-size: 0.9375rem;
+    line-height: 1.55;
     color: var(--color-text-secondary);
   }
 
-  .github-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.625rem;
-    font-family: var(--font-display);
-    font-size: 0.9375rem;
-    font-weight: 600;
-    color: var(--color-text-primary);
-    padding: 0.75rem 1.25rem;
-    border: 1px solid var(--color-border);
-    border-radius: 3px;
-    text-decoration: none;
-    transition: border-color 0.2s, background 0.2s;
-    width: fit-content;
-  }
-
-  .github-link:hover {
-    border-color: var(--color-electric-blue);
-    background: var(--color-surface);
-  }
-
-  .page-section {
-    padding-block: 4rem;
-    background: var(--color-graphite);
-  }
-
-  .section-heading {
-    font-size: 1.125rem;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    color: var(--color-text-primary);
-    margin-bottom: 1.25rem;
-  }
-
-  /* Featured / Active Repositories */
-  .os-featured {
-    margin-bottom: 4rem;
-  }
-
-  .featured-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-  }
-
-  .featured-card {
-    padding: 2rem;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 4px;
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    transition: border-color 0.2s;
-  }
-
-  .featured-card:hover {
-    border-color: rgba(91, 156, 255, 0.35);
-  }
-
-  .featured-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-
-  .featured-meta {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-  }
-
-  .repo-cta {
+  .os-gh-btn {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     font-family: var(--font-mono);
     font-size: 0.75rem;
     font-weight: 500;
-    color: var(--color-electric-blue);
-    padding: 0.45rem 0.85rem;
+    letter-spacing: 0.04em;
+    color: var(--color-text-primary);
+    padding: 0.55rem 0.95rem;
     border: 1px solid var(--color-border);
-    border-radius: 3px;
-    background: var(--color-elevated);
+    border-radius: 6px;
+    background: var(--color-surface);
     text-decoration: none;
-    transition: border-color 0.2s;
+    transition: border-color 150ms ease, color 150ms ease;
+    white-space: nowrap;
   }
 
-  .repo-cta:hover {
+  .os-gh-btn:hover {
     border-color: var(--color-electric-blue);
+    color: var(--color-electric-blue);
   }
 
-  .featured-heading {
+  /* --- Integrated Legend / Filter Toolbar --------------------------------- */
+  .pt-legend {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    flex-wrap: wrap;
+    padding: 0.625rem 0.875rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+  }
+
+  .pt-legend-items {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    flex-wrap: wrap;
+  }
+
+  .legend-pill {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.625rem;
+    border-radius: 9999px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--color-text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  .legend-pill:hover {
+    color: var(--color-text-primary);
+    background: var(--color-elevated);
+  }
+
+  .legend-pill.is-active {
+    color: var(--color-text-primary);
+    background: var(--color-elevated);
+    border-color: var(--el-accent, var(--color-electric-blue));
+  }
+
+  .legend-pill:focus-visible {
+    outline: 2px solid var(--color-electric-blue);
+    outline-offset: 2px;
+  }
+
+  .legend-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--el-accent);
+    flex-shrink: 0;
+  }
+
+  .legend-count {
+    color: var(--color-text-muted);
+    font-size: 0.625rem;
+  }
+
+  .pt-legend-summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--cat-emerald);
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    border: 1px solid color-mix(in srgb, var(--cat-emerald) 35%, transparent);
+    background: color-mix(in srgb, var(--cat-emerald) var(--accent-soft-mix), transparent);
+    white-space: nowrap;
+  }
+
+  .summary-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cat-emerald);
+  }
+
+  /* --- 6-Column Periodic Table Matrix ------------------------------------- */
+  .pt-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+
+  /* --- Individual Element Tile -------------------------------------------- */
+  .el-tile {
+    appearance: none;
+    text-align: left;
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
+    justify-content: space-between;
+    gap: 0.65rem;
+    min-height: 124px;
+    padding: 0.7rem 0.75rem 0.625rem;
+    border-radius: 8px;
+    border: 1px solid color-mix(in srgb, var(--el-accent) var(--border-soft-mix), var(--color-border));
+    background: var(--color-surface);
+    position: relative;
+    overflow: hidden;
+    transition:
+      transform 180ms cubic-bezier(0.19, 1, 0.22, 1),
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      opacity 180ms ease;
   }
 
-  .featured-title {
-    font-family: var(--font-display);
-    font-size: clamp(1.375rem, 2.2vw, 1.75rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--color-text-primary);
+  /* Subtle top accent bar for populated elements */
+  button.el-tile::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    height: 2px;
+    background: var(--el-accent);
+    opacity: 0.65;
   }
 
-  .featured-title a {
-    color: inherit;
-    text-decoration: none;
-    transition: color 0.2s;
+  button.el-tile {
+    cursor: pointer;
+    box-shadow: var(--shadow-card);
   }
 
-  .featured-title a:hover {
-    color: var(--color-electric-blue);
+  button.el-tile.is-published {
+    background: linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--el-accent) var(--accent-soft-mix), var(--color-surface)) 0%,
+      var(--color-surface) 70%
+    );
+    border-color: color-mix(in srgb, var(--el-accent) 55%, var(--color-border));
   }
 
-  .featured-subtitle {
+  button.el-tile.is-published::before {
+    height: 3px;
+    opacity: 1;
+  }
+
+  button.el-tile:hover {
+    transform: translateY(-2px);
+    border-color: var(--el-accent);
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--el-accent) 18%, transparent);
+  }
+
+  button.el-tile:focus-visible {
+    outline: 2px solid var(--el-accent);
+    outline-offset: 2px;
+  }
+
+  /* Reserved Empty Slots */
+  .el-reserved {
+    border-style: dashed;
+    border-color: var(--color-border);
+    background: color-mix(in srgb, var(--color-surface) 45%, transparent);
+    box-shadow: none;
+  }
+
+  /* Category filter spotlight states */
+  .is-dimmed {
+    opacity: 0.24;
+  }
+
+  .is-highlighted {
+    border-color: var(--el-accent) !important;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--el-accent) 45%, transparent),
+                0 6px 18px color-mix(in srgb, var(--el-accent) 14%, transparent);
+  }
+
+  /* Tile internals */
+  .el-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+  }
+
+  .el-num {
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
     letter-spacing: 0.04em;
+  }
+
+  .el-tag {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.14rem 0.38rem;
+    border-radius: 3px;
+    border: 1px solid color-mix(in srgb, var(--el-accent) 35%, transparent);
+    color: var(--el-accent);
+    background: color-mix(in srgb, var(--el-accent) var(--accent-soft-mix), transparent);
+    white-space: nowrap;
+  }
+
+  .el-tag.is-live {
+    color: var(--cat-emerald);
+    border-color: color-mix(in srgb, var(--cat-emerald) 45%, transparent);
+    background: color-mix(in srgb, var(--cat-emerald) 14%, transparent);
+  }
+
+  .el-tag.is-reserved {
+    color: var(--color-text-muted);
+    border-color: var(--color-border-subtle);
+    background: transparent;
+  }
+
+  .el-body {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+  }
+
+  .el-symbol {
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--el-accent);
+    flex-shrink: 0;
+    min-width: 2.05rem;
+  }
+
+  .el-symbol-muted {
+    color: color-mix(in srgb, var(--el-accent) 42%, var(--color-text-muted));
+    opacity: 0.65;
+  }
+
+  .el-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+    min-width: 0;
+  }
+
+  .el-name {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.22;
+    color: var(--color-text-primary);
+    white-space: normal;
+  }
+
+  .el-name-muted {
+    color: var(--color-text-secondary);
+    font-weight: 500;
+  }
+
+  .el-cat {
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    color: var(--color-text-muted);
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .el-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem;
+    padding-top: 0.45rem;
+    border-top: 1px solid var(--color-border-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+  }
+
+  .el-stack {
+    font-weight: 600;
+    color: var(--el-accent);
+    white-space: nowrap;
+  }
+
+  .el-stack-muted {
+    color: var(--color-text-muted);
+    font-weight: 500;
+  }
+
+  .el-license {
+    color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+
+  .el-license-muted {
     color: var(--color-text-muted);
   }
 
-  .featured-desc {
-    font-size: 0.9375rem;
-    line-height: 1.7;
-    color: var(--color-text-secondary);
-    max-width: 74ch;
-  }
-
-  .featured-highlights {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  .highlight-chip {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    color: var(--color-text-secondary);
-    padding: 0.3rem 0.65rem;
-    border: 1px solid var(--color-border);
-    border-radius: 3px;
-    background: var(--color-midnight-navy);
-  }
-
-  .featured-quickstart {
+  /* --- Element Anatomy Key Card (span 2) ---------------------------------- */
+  .el-anatomy {
+    grid-column: span 2;
+    padding: 0.75rem 0.95rem;
+    border-radius: 8px;
+    border: 1px dashed color-mix(in srgb, var(--color-text-muted) 35%, var(--color-border));
+    background: color-mix(in srgb, var(--color-midnight-navy) 70%, var(--color-surface));
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
-    padding: 0.875rem 1rem;
-    border: 1px solid var(--color-border);
-    border-radius: 3px;
-    background: var(--color-console-bg);
+    justify-content: space-between;
+    gap: 0.65rem;
   }
 
-  .quickstart-label {
+  .anatomy-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
     font-family: var(--font-mono);
     font-size: 0.625rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
+  }
+
+  .anatomy-title {
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
+
+  .anatomy-meta {
     color: var(--color-text-muted);
   }
 
-  .quickstart-cmd {
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    color: var(--color-intelligence-cyan);
-    background: none;
-    border: none;
-    padding: 0;
-    overflow-x: auto;
+  .anatomy-content {
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
   }
 
-  .featured-footer {
+  .anatomy-mini {
+    flex-shrink: 0;
+    width: 82px;
+    padding: 0.4rem 0.5rem;
+    border-radius: 5px;
+    border: 1px dashed var(--cat-emerald);
+    background: color-mix(in srgb, var(--cat-emerald) 8%, var(--color-surface));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.18rem;
+  }
+
+  .mini-top {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+  }
+
+  .mini-pill {
+    color: var(--cat-emerald);
+    font-weight: 700;
+  }
+
+  .mini-symbol {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--cat-emerald);
+    line-height: 1;
+  }
+
+  .mini-bottom {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    font-weight: 600;
+    color: var(--cat-emerald);
+  }
+
+  .anatomy-key {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.72rem;
+    line-height: 1.35;
+  }
+
+  .anatomy-key div {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  .anatomy-key dt {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    min-width: 3rem;
+  }
+
+  .anatomy-key dd {
+    color: var(--color-text-secondary);
+  }
+
+  /* --- Right-Rail Metric Callout Cards ------------------------------------ */
+  .el-callout {
+    border-radius: 8px;
+    border: 1px solid color-mix(in srgb, var(--el-accent) 28%, var(--color-border));
+    background: color-mix(in srgb, var(--el-accent) var(--accent-soft-mix), var(--color-surface));
+    padding: 0.75rem 0.8rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.25rem;
+  }
+
+  .callout-label {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--el-accent);
+  }
+
+  .callout-value {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--color-text-primary);
+  }
+
+  .callout-value--sm {
+    font-size: 1.12rem;
+  }
+
+  .callout-note {
+    font-size: 0.68rem;
+    line-height: 1.35;
+    color: var(--color-text-secondary);
+  }
+
+  /* --- Bottom Integrated Governance / Principles Band --------------------- */
+  .el-governance {
+    grid-column: 1 / -1;
+    margin-top: 0.15rem;
+    border-radius: 8px;
+    border: 1px solid color-mix(in srgb, var(--cat-emerald) 32%, var(--color-border));
+    background: color-mix(in srgb, var(--cat-emerald) 5%, var(--color-surface));
+    padding: 0.875rem 1.125rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .gov-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
     flex-wrap: wrap;
-    padding-top: 1rem;
-    border-top: 1px solid var(--color-border-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
   }
 
-  .featured-tech {
+  .gov-title {
+    font-weight: 700;
+    color: var(--cat-emerald);
+  }
+
+  .gov-meta {
+    color: var(--color-text-muted);
+  }
+
+  .gov-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem 1.25rem;
+  }
+
+  .gov-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+  }
+
+  .gov-item-title {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
+
+  .gov-item-desc {
+    font-size: 0.72rem;
+    line-height: 1.45;
+    color: var(--color-text-secondary);
+  }
+
+  /* --- Native Modal Element Inspector ------------------------------------- */
+  .repo-dialog {
+    margin: auto;
+    width: min(640px, calc(100vw - 2rem));
+    max-height: calc(100svh - 3rem);
+    padding: 0;
+    border-radius: 10px;
+    border: 1px solid color-mix(in srgb, var(--el-accent) 45%, var(--color-border));
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    overflow-y: auto;
+  }
+
+  .repo-dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  .repo-dialog::backdrop {
+    background: rgba(6, 8, 15, 0.68);
+    backdrop-filter: blur(4px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  :global([data-theme="light"]) .repo-dialog::backdrop,
+  :global(html.light) .repo-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.36);
+  }
+
+  .dialog-inner {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .dialog-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .dialog-element-badge {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    border: 1px solid color-mix(in srgb, var(--el-accent) 55%, var(--color-border));
+    background: color-mix(in srgb, var(--el-accent) 12%, var(--color-elevated));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.08rem;
+  }
+
+  .dialog-num {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    color: var(--color-text-muted);
+    line-height: 1;
+  }
+
+  .dialog-sym {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    color: var(--el-accent);
+    line-height: 1;
+  }
+
+  .dialog-title-wrap {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .dialog-meta-row {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+    gap: 0.5rem;
+    flex-wrap: wrap;
   }
 
-  .tech-stack {
+  .dialog-cat {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--color-text-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .dialog-title {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+    line-height: 1.15;
+    word-break: break-word;
+  }
+
+  .dialog-subtitle {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--color-text-muted);
+    line-height: 1.4;
+  }
+
+  .dialog-close-form {
+    flex-shrink: 0;
+  }
+
+  .dialog-close {
+    appearance: none;
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    color: var(--color-text-muted);
-  }
-
-  .tech-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--color-intelligence-cyan);
-  }
-
-  .license-badge {
-    color: var(--color-text-muted);
+    justify-content: center;
+    min-inline-size: 32px;
+    min-block-size: 32px;
+    border-radius: 6px;
+    border: 1px solid var(--color-border);
     background: var(--color-elevated);
-    padding: 0.15rem 0.45rem;
-    border-radius: 2px;
-    border: 1px solid var(--color-border-subtle);
-  }
-
-  .programme-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  .programme-link {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
     color: var(--color-text-secondary);
-    text-decoration: none;
-    padding: 0.25rem 0.55rem;
-    border: 1px solid var(--color-border);
-    border-radius: 2px;
-    transition: color 0.2s, border-color 0.2s;
+    cursor: pointer;
+    transition: border-color 150ms ease, color 150ms ease;
   }
 
-  .programme-link:hover {
-    color: var(--color-electric-blue);
-    border-color: var(--color-electric-blue);
-  }
-
-  /* Categories */
-  .os-categories {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1px;
-    border: 1px solid var(--color-border);
-    border-radius: 4px;
-    overflow: hidden;
-    background: var(--color-border);
-    margin-bottom: 4rem;
-  }
-
-  .os-category {
-    padding: 2rem;
-    background: var(--color-surface);
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  .os-cat-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .os-cat-title {
-    font-family: var(--font-display);
-    font-size: 1rem;
-    font-weight: 600;
+  .dialog-close:hover {
+    border-color: var(--el-accent);
     color: var(--color-text-primary);
-    letter-spacing: -0.01em;
   }
 
-  .os-cat-count {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    color: var(--color-text-muted);
+  .dialog-close:focus-visible {
+    outline: 2px solid var(--el-accent);
+    outline-offset: 2px;
   }
 
-  .os-cat-desc {
-    font-size: 0.875rem;
-    line-height: 1.6;
+  .dialog-desc {
+    font-size: 0.9rem;
+    line-height: 1.65;
     color: var(--color-text-secondary);
   }
 
-  .os-cat-list {
+  .dialog-highlights {
     list-style: none;
     display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+    flex-wrap: wrap;
+    gap: 0.45rem;
   }
 
-  .os-cat-repo-link {
+  .dialog-highlights li {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--color-text-secondary);
+    padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    border: 1px solid var(--color-border);
+    background: var(--color-midnight-navy);
+  }
+
+  .dialog-quickstart {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 6px;
+    border: 1px solid var(--color-border);
+    background: var(--color-console-bg);
+  }
+
+  .qs-label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .qs-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    padding: 0.75rem 0.9rem;
-    border: 1px solid var(--color-border);
-    border-radius: 3px;
-    background: var(--color-midnight-navy);
-    text-decoration: none;
-    transition: border-color 0.2s;
   }
 
-  .os-cat-repo-link:hover {
-    border-color: var(--color-electric-blue);
+  .qs-pre {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    margin: 0;
   }
 
-  .os-cat-repo-name {
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    color: var(--color-text-primary);
-  }
-
-  .os-cat-repo-meta {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    color: var(--color-electric-blue);
+  .qs-pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 0.78rem;
+    color: var(--color-intelligence-cyan);
     white-space: nowrap;
   }
 
-  .os-cat-empty {
-    padding: 1rem;
-    border: 1px dashed var(--color-border);
-    border-radius: 3px;
-    background: var(--color-midnight-navy);
+  /* Copy Button with Accessible Live Bubble */
+  .copy {
+    position: relative;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
   }
 
-  .os-cat-empty span {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    color: var(--color-text-muted);
-  }
-
-  /* Principles */
-  .principles-title {
-    font-size: 1.125rem;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    color: var(--color-text-primary);
-    margin-bottom: 1.5rem;
-  }
-
-  .principles-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1px;
+  .copy-button {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 28px;
+    min-block-size: 28px;
+    border-radius: 5px;
     border: 1px solid var(--color-border);
-    border-radius: 4px;
-    overflow: hidden;
-    background: var(--color-border);
-  }
-
-  .principle-card {
-    padding: 1.5rem;
-    background: var(--color-midnight-navy);
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .principle-title {
-    font-family: var(--font-display);
-    font-size: 0.9375rem;
-    font-weight: 600;
-    color: var(--color-text-primary);
-    letter-spacing: -0.01em;
-  }
-
-  .principle-desc {
-    font-size: 0.875rem;
-    line-height: 1.6;
+    background: var(--color-elevated);
     color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: border-color 150ms ease, color 150ms ease;
+  }
+
+  .copy-button:hover {
+    border-color: var(--el-accent);
+    color: var(--color-text-primary);
+  }
+
+  .copy-button:focus-visible {
+    outline: 2px solid var(--el-accent);
+    outline-offset: 2px;
+  }
+
+  .copy-button .icon-check {
+    display: none;
+    color: var(--cat-emerald);
+  }
+
+  .copy-button[data-copied] .icon-copy {
+    display: none;
+  }
+
+  .copy-button[data-copied] .icon-check {
+    display: block;
+  }
+
+  .tip {
+    position: absolute;
+    inset-block-end: calc(100% + 6px);
+    inset-inline-end: 0;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    padding: 0.18rem 0.45rem;
+    border-radius: 4px;
+    background: var(--color-text-primary);
+    color: var(--color-graphite);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms ease;
+  }
+
+  .copy-button[data-copied] + .tip,
+  .copy-button[data-failed] + .tip {
+    opacity: 1;
+  }
+
+  .dialog-specs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  .dialog-specs dt {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: 0.15rem;
+  }
+
+  .dialog-specs dd {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-primary);
+  }
+
+  .dialog-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  .dialog-programmes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .prog-link {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--color-text-secondary);
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    text-decoration: none;
+    transition: border-color 150ms ease, color 150ms ease;
+  }
+
+  .prog-link:hover {
+    border-color: var(--el-accent);
+    color: var(--el-accent);
+  }
+
+  .dialog-repo-btn {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--color-graphite);
+    background: var(--el-accent);
+    padding: 0.48rem 0.9rem;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: opacity 150ms ease;
+    white-space: nowrap;
+  }
+
+  .dialog-repo-btn:hover {
+    opacity: 0.9;
+  }
+
+  /* --- Responsive Breakpoints --------------------------------------------- */
+  @media (max-width: 1120px) {
+    .pt-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .el-anatomy {
+      grid-column: span 2;
+    }
+    .gov-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   @media (max-width: 768px) {
-    .featured-card {
-      padding: 1.375rem;
+    .pt-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
-    .os-categories, .principles-grid {
+    .el-anatomy {
+      grid-column: 1 / -1;
+    }
+    .el-callout {
+      grid-column: span 1;
+    }
+    .gov-grid {
       grid-template-columns: 1fr;
+    }
+    .dialog-specs {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .pt-grid {
+      grid-template-columns: 1fr;
+    }
+    .dialog-inner {
+      padding: 1.15rem;
+    }
+    .dialog-specs {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .el-tile,
+    .legend-pill,
+    .tip {
+      transition: opacity 120ms ease;
+    }
+    button.el-tile:hover {
+      transform: none;
     }
   }
 </style>

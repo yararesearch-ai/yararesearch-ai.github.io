@@ -181,6 +181,28 @@ YARA Research may evolve into a formally constituted research organisation, inst
 - **Summary:** A lightweight, Rust-first open research harness for studying inference-time reasoning and test-time compute. Centers on the Verifier Arena, caching candidate trajectories once (SHA-256 keyed JSONL) so rule, step-arithmetic, GenPRM, HTTP sidecar, sandboxed tool, and ensemble verifiers can be benchmarked head-to-head on identical rollouts with anti-leak boundaries, 8 search/selection strategies, reproducible manifests, standalone HTML reports, and RLVR JSONL export.
 - **Offline Quickstart:** `cargo run -- run configs/verifier_arena.toml`
 
+### TELCO RISE (`telco-rise`)
+- **Subtitle:** AI-Assisted Salesforce CPQ to Revenue Cloud Transformation Factory
+- **Repository:** https://github.com/yararesearch-ai/TELCO-RISE-Telco-Revenue-Transformation-Factory
+- **Category:** Experimental Implementations
+- **Status:** Active (`v0.1.0`)
+- **Language / Stack:** Python 3.12+ (`FastAPI`, `LangGraph`, `MCP`, `NetworkX`, `SQLAlchemy`, `Typer`) + SvelteKit 2 / Svelte 5 web UI
+- **License:** Unspecified in repository metadata
+- **Aligned Programmes:** `P02` (Agentic & Agentless Systems), `P03` (AI Engineering & Software Systems)
+- **Summary:** A metadata-driven, AI-assisted platform for discovering and transforming telecommunications Salesforce CPQ estates into Salesforce Revenue Cloud without risking active revenue, including a CPQ estate discovery CLI and graph, MCP server, SvelteKit Control Tower web UI, and EuroConnect synthetic CPQ dataset.
+- **Quickstart:** `uv run rise discover synthetic-data/euroconnect`
+
+### YARA JEPA Engine (`yara-jepa-engine`)
+- **Subtitle:** Rust-Native Runtime & Research Framework for JEPA and World Models
+- **Repository:** https://github.com/yararesearch-ai/YARA-JEPA-Engine
+- **Category:** Research Frameworks
+- **Status:** Active (`v0.1.0-alpha.0`)
+- **Language / Stack:** Rust 1.99+ (Edition 2024, Burn `0.22.1`, `axum`, `clap`, `safetensors`, `tokio`)
+- **License:** Apache-2.0
+- **Aligned Programmes:** `P01` (Intelligence & Reasoning), `P04` (Local AI & Efficient Intelligence)
+- **Summary:** A portable, local-first, zero-Python Rust runtime and research framework for Joint-Embedding Predictive Architectures (JEPA) and world models. Features a 13-crate workspace covering I-JEPA, V-JEPA, V-JEPA 2 variant/action contracts, pure-Rust and opt-in FFmpeg video decoding, small-scale training loops, safetensors/SHA-256 model storage, REST API, CLI, and Rust SDK on CPU Flex and Apple Silicon Metal.
+- **Quickstart:** `cargo run -p yara-jepa-cli -- system info`
+
 ---
 
 ## 5. Entity Provenance & Verification

@@ -149,11 +149,17 @@ All public research code is maintained at the official GitHub organization: [htt
 1. **`kahola`** (Active · v0.1.0, Rust / Python, Apache-2.0) — [https://github.com/yararesearch-ai/Kahola](https://github.com/yararesearch-ai/Kahola)
    - Reasoning, Verification & Test-Time Compute research harness featuring the SHA-256 cached Verifier Arena, 8 search/selection strategies, anti-leak verifier boundaries, Python HTTP sidecars, and reproducible JSONL/HTML run artifacts.
    - Aligned programmes: `P01` (Intelligence & Reasoning), `P06` (AI Safety, Evaluation & Governance).
-2. **`beyond-agentic-benchmarks`** (In Development, Apache-2.0)
+2. **`telco-rise`** (Active · v0.1.0, Python / SvelteKit, license unspecified) — [https://github.com/yararesearch-ai/TELCO-RISE-Telco-Revenue-Transformation-Factory](https://github.com/yararesearch-ai/TELCO-RISE-Telco-Revenue-Transformation-Factory)
+   - AI-assisted, metadata-driven Salesforce CPQ to Revenue Cloud transformation factory combining a Python core (FastAPI, LangGraph, MCP, NetworkX, SQLAlchemy, Typer), SvelteKit Control Tower web UI, and EuroConnect synthetic CPQ dataset.
+   - Aligned programmes: `P02` (Agentic & Agentless Systems), `P03` (AI Engineering & Software Systems).
+3. **`yara-jepa-engine`** (Active · v0.1.0-alpha.0, Rust / Burn 0.22, Apache-2.0) — [https://github.com/yararesearch-ai/YARA-JEPA-Engine](https://github.com/yararesearch-ai/YARA-JEPA-Engine)
+   - Zero-Python Rust-native runtime and research framework for Joint-Embedding Predictive Architectures (JEPA) and world models (13-crate workspace: I-JEPA, V-JEPA, V-JEPA 2 contracts, video media decoding, training loops, REST API, CLI, SDK).
+   - Aligned programmes: `P01` (Intelligence & Reasoning), `P04` (Local AI & Efficient Intelligence).
+4. **`beyond-agentic-benchmarks`** (In Development, Apache-2.0)
    - Benchmark harness comparing deterministic state machines vs iterative agent loops on structured task sets.
-3. **`lightweight-ai-runtime`** (Initial Prototype, MIT)
+5. **`lightweight-ai-runtime`** (Initial Prototype, MIT)
    - Minimalist modular execution engine with deterministic state machines and tool sandboxing.
-4. **`local-intelligence-toolkit`** (Planned, Apache-2.0)
+6. **`local-intelligence-toolkit`** (Planned, Apache-2.0)
    - Routing utilities, context pruning algorithms, and inference wrappers for local quantized models.
 
 *Policy: Repository metrics (stars, forks, downloads) are never fabricated or manipulated.*
