@@ -35,7 +35,7 @@ Import custom **JSON** reading packs (bounded to **512 KB** and **60 papers**) d
 
 Earn custom isometric SVG badges derived from YARA's hex-cube mark, unlocked **retroactively and truthfully** directly from your real local SQLite workflows (zero cloud leaderboards, zero prompt text stored):
 
-- **6 Categories:** *Core Mastery*, *Research Reader*, *Studio Builder*, *Safety & Reliability*, *Recall & Streaks*, and *Milestones*.
+- **6 Categories:** *Core Mastery*, *Research Reader*, *Studio Builder*, *Safety & Reliability*, *Recall & Streaks*, and *Milestones* - covering all **11 Learn tracks** (including *Vector Theorist* for Math Foundations, *Gradient Builder* for Deep Learning Core, and *Multimodal Architect* for Multimodal AI) and all **11 Interactive Labs** (*Lab Experimenter*).
 - **4 Tiers & XP Ladder:** **Node** (25 XP), **Core** (50 XP), **Systems** (100 XP), and **Apex** (200 XP), advancing from *Apprentice* to *Principal*.
 - **Gentle Streaks (Weekend Grace):** Automatically forgives 1 missed day per 7-day window across Learn lessons, Research papers, and Glossary spaced repetition.
 - **Local Credential Export:** Export earned badges as clean **PNG** or **SVG** credential cards containing a local SHA-256 verification checksum - generated 100% client-side with zero network access.

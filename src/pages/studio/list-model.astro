@@ -1,0 +1,630 @@
+---
+// src/pages/studio/list-model.astro
+// YARA Studio — Model Provider Listing Program & Submission Builder
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+const categories = [
+  'Text Generation',
+  'Code & Math',
+  'Reasoning',
+  'Vision',
+  'Embeddings & RAG',
+  'Decision Models',
+];
+
+const criteria = [
+  {
+    id: '01',
+    title: 'Open-Weights & Clear License',
+    desc: 'Permissive or clearly documented license (Apache-2.0, MIT, BSD, Gemma, Llama, etc.) with a verifiable source URL.',
+  },
+  {
+    id: '02',
+    title: 'GGUF or Apple MLX Format',
+    desc: 'Ready-to-run quantized weights (e.g. Q4_K_M / MLX 4-bit) hosted on Hugging Face with no silent redirect chains.',
+  },
+  {
+    id: '03',
+    title: 'SHA-256 & Reproducible Specs',
+    desc: 'Published SHA-256 checksum, exact byte size, context window, parameter count, and realistic minimum RAM guidance.',
+  },
+  {
+    id: '04',
+    title: 'Hardware-First Integrity',
+    desc: 'Every listed model still passes YARA Studio RAM compatibility gating. Placement never overrides user hardware safety.',
+  },
+];
+---
+
+<BaseLayout
+  title="List Your Model | YARA Studio"
+  description="Submit your open-weights model for placement in the YARA Studio Onboarding Starter Catalog and Discover Curated Index."
+>
+  <div class="page-hero">
+    <div class="container">
+      <div class="page-hero-inner">
+        <span class="research-id">YARA Studio · Model Listing Program</span>
+        <h1 class="page-title">List your model on YARA Studio.</h1>
+        <p class="page-subtitle">
+          Put your open-weights model in front of developers, researchers, and enterprises right on the
+          first-run Onboarding screen and Discover catalog - automatically matched to real user RAM.
+        </p>
+        <div class="hero-links">
+          <a href="#submit" class="btn-primary">Request Listing →</a>
+          <a href="/studio" class="btn-secondary">Back to YARA Studio</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="page-section" aria-label="Listing tiers and criteria">
+    <div class="container">
+      <div class="tiers-grid">
+        <div class="tier-card">
+          <div class="tier-head">
+            <span class="tier-tag">Tier 01</span>
+            <span class="tier-pill">Open Submission</span>
+          </div>
+          <h2 class="tier-title">Discover Curated Catalog</h2>
+          <p class="tier-desc">
+            Approved models appear in <strong>Explore Models</strong> with verified license badges,
+            capability tags, and real-time RAM compatibility estimates across macOS, Windows, and Linux.
+          </p>
+        </div>
+        <div class="tier-card tier-card--featured">
+          <div class="tier-head">
+            <span class="tier-tag">Tier 02</span>
+            <span class="tier-pill tier-pill--accent">Flagship Placement</span>
+          </div>
+          <h2 class="tier-title">Onboarding Starter Model</h2>
+          <p class="tier-desc">
+            Top 1-3 models per category rotate onto <strong>Pick Your First Model</strong> during first-run setup.
+            Partner or sponsored picks remain clearly labeled and RAM-checked.
+          </p>
+        </div>
+      </div>
+
+      <div class="criteria-block">
+        <h2 class="section-heading">Listing Requirements</h2>
+        <div class="criteria-grid">
+          {criteria.map((c) => (
+            <div class="criteria-card">
+              <span class="criteria-num">{c.id}</span>
+              <h3 class="criteria-title">{c.title}</h3>
+              <p class="criteria-desc">{c.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div id="submit" class="submit-card">
+        <div class="submit-intro">
+          <h2 class="section-heading">Submit a Listing Request</h2>
+          <p class="submit-note">
+            Generate a clean, copy-ready JSON manifest and pre-filled email draft for
+            <a href={`mailto:${SITE.email}`} class="inline-link">{SITE.email}</a>. No data leaves your browser.
+          </p>
+        </div>
+
+        <form id="listing-form" class="listing-form" novalidate>
+          <div class="form-grid">
+            <label class="field">
+              <span class="field-label">Model Name <span class="req">*</span></span>
+              <input id="lm-name" type="text" maxlength="80" placeholder="e.g. Granite 4.0 1B Instruct" />
+              <span class="field-err" id="err-name"></span>
+            </label>
+
+            <label class="field">
+              <span class="field-label">Publisher / Organization <span class="req">*</span></span>
+              <input id="lm-publisher" type="text" maxlength="80" placeholder="e.g. IBM Research" />
+              <span class="field-err" id="err-publisher"></span>
+            </label>
+
+            <label class="field">
+              <span class="field-label">Primary Category <span class="req">*</span></span>
+              <select id="lm-category">
+                {categories.map((cat) => <option value={cat}>{cat}</option>)}
+              </select>
+            </label>
+
+            <label class="field">
+              <span class="field-label">Placement Requested</span>
+              <select id="lm-tier">
+                <option value="Onboarding Starter + Discover">Onboarding Starter + Discover</option>
+                <option value="Discover Curated Catalog">Discover Curated Catalog</option>
+              </select>
+            </label>
+
+            <label class="field field--wide">
+              <span class="field-label">Hugging Face GGUF / MLX Direct URL <span class="req">*</span></span>
+              <input id="lm-url" type="url" maxlength="512" placeholder="https://huggingface.co/org/model-GGUF/resolve/main/model-Q4_K_M.gguf" />
+              <span class="field-err" id="err-url"></span>
+            </label>
+
+            <label class="field">
+              <span class="field-label">License (SPDX ID) <span class="req">*</span></span>
+              <input id="lm-license" type="text" maxlength="64" placeholder="e.g. Apache-2.0, MIT" />
+              <span class="field-err" id="err-license"></span>
+            </label>
+
+            <label class="field">
+              <span class="field-label">Quantization &amp; Size (GB) <span class="req">*</span></span>
+              <input id="lm-quant" type="text" maxlength="64" placeholder="e.g. Q4_K_M, 1.85 GB" />
+              <span class="field-err" id="err-quant"></span>
+            </label>
+
+            <label class="field">
+              <span class="field-label">Parameters / Min RAM</span>
+              <input id="lm-params" type="text" maxlength="64" placeholder="e.g. 2B / 6 GB RAM" />
+            </label>
+
+            <label class="field">
+              <span class="field-label">SHA-256 Checksum (Optional)</span>
+              <input id="lm-sha" type="text" maxlength="64" placeholder="64-character hex digest" />
+              <span class="field-err" id="err-sha"></span>
+            </label>
+
+            <label class="field field--wide">
+              <span class="field-label">Short Description (1-2 lines) <span class="req">*</span></span>
+              <textarea id="lm-desc" rows="3" maxlength="240" placeholder="What makes this model shine locally, ideal hardware tier, and notable capabilities..."></textarea>
+              <span class="field-err" id="err-desc"></span>
+            </label>
+
+            <label class="field field--wide">
+              <span class="field-label">Contact Email (Optional)</span>
+              <input id="lm-contact" type="email" maxlength="128" placeholder="maintainer@your-org.com" />
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Generate Submission Request</button>
+          </div>
+        </form>
+
+        <div id="manifest-output" class="manifest-output" hidden>
+          <div class="manifest-head">
+            <span class="manifest-title">Ready to Send</span>
+            <div class="manifest-btns">
+              <button type="button" id="copy-manifest" class="btn-small">Copy JSON Manifest</button>
+              <a id="mailto-manifest" href="#" class="btn-small btn-small--primary">Open Email Draft →</a>
+            </div>
+          </div>
+          <pre id="manifest-pre" class="manifest-pre"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ targetEmail: SITE.email }}>
+  const form = document.getElementById('listing-form');
+  const output = document.getElementById('manifest-output');
+  const pre = document.getElementById('manifest-pre');
+  const copyBtn = document.getElementById('copy-manifest');
+  const mailLink = document.getElementById('mailto-manifest');
+
+  const setErr = (id, msg) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = msg || '';
+  };
+
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('lm-name').value.trim();
+      const publisher = document.getElementById('lm-publisher').value.trim();
+      const category = document.getElementById('lm-category').value;
+      const tier = document.getElementById('lm-tier').value;
+      const url = document.getElementById('lm-url').value.trim();
+      const license = document.getElementById('lm-license').value.trim();
+      const quant = document.getElementById('lm-quant').value.trim();
+      const params = document.getElementById('lm-params').value.trim();
+      const sha = document.getElementById('lm-sha').value.trim();
+      const desc = document.getElementById('lm-desc').value.trim();
+      const contact = document.getElementById('lm-contact').value.trim();
+
+      let valid = true;
+      if (name.length < 2) { setErr('err-name', 'Model name is required.'); valid = false; } else setErr('err-name', '');
+      if (publisher.length < 2) { setErr('err-publisher', 'Publisher is required.'); valid = false; } else setErr('err-publisher', '');
+      try {
+        const parsed = new URL(url);
+        if (parsed.protocol !== 'https:' || parsed.username || parsed.password) throw new Error('bad');
+        setErr('err-url', '');
+      } catch {
+        setErr('err-url', 'Enter a valid https:// download URL (no embedded credentials).');
+        valid = false;
+      }
+      if (!license) { setErr('err-license', 'SPDX license identifier is required.'); valid = false; } else setErr('err-license', '');
+      if (!quant) { setErr('err-quant', 'Quantization and file size are required.'); valid = false; } else setErr('err-quant', '');
+      if (sha && !/^[a-fA-F0-9]{64}$/.test(sha)) { setErr('err-sha', 'SHA-256 must be 64 hexadecimal characters.'); valid = false; } else setErr('err-sha', '');
+      if (desc.length < 10) { setErr('err-desc', 'Add a concise 1-2 line description.'); valid = false; } else setErr('err-desc', '');
+
+      if (!valid) return;
+
+      const manifest = {
+        name,
+        publisher,
+        category,
+        placement: tier,
+        download_url: url,
+        license_spdx: license,
+        quantization_and_size: quant,
+        parameters_and_min_ram: params || null,
+        sha256: sha || null,
+        description: desc,
+        contact_email: contact || null,
+        submitted_at: new Date().toISOString().slice(0, 10),
+      };
+
+      const jsonText = JSON.stringify(manifest, null, 2);
+      if (pre) pre.textContent = jsonText;
+      if (output) output.hidden = false;
+
+      const subject = encodeURIComponent(`[YARA Studio Model Listing] ${name} (${category})`);
+      const body = encodeURIComponent(
+        `Hi YARA Research team,\n\nI would like to request a model listing for YARA Studio:\n\n${jsonText}\n`
+      );
+      if (mailLink) mailLink.setAttribute('href', `mailto:${targetEmail}?subject=${subject}&body=${body}`);
+      output?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  }
+
+  copyBtn?.addEventListener('click', async () => {
+    if (!pre?.textContent) return;
+    try {
+      await navigator.clipboard.writeText(pre.textContent);
+      copyBtn.textContent = 'Copied';
+      setTimeout(() => { copyBtn.textContent = 'Copy JSON Manifest'; }, 2000);
+    } catch {
+      copyBtn.textContent = 'Select & Copy';
+    }
+  });
+</script>
+
+<style>
+  .page-hero {
+    padding-top: calc(var(--nav-height) + 4rem);
+    padding-bottom: 3.5rem;
+    background: var(--color-space-black);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .page-hero-inner {
+    max-width: 48rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .research-id {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-electric-blue);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .page-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--color-text-primary);
+    line-height: 1.1;
+    margin: 0;
+  }
+
+  .page-subtitle {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+    margin: 0;
+  }
+
+  .page-section {
+    padding-block: 4rem 6rem;
+    background: var(--color-graphite);
+  }
+
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.65rem 1.25rem;
+    border-radius: 6px;
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: opacity var(--duration-fast) ease, border-color var(--duration-fast) ease;
+  }
+
+  .btn-primary {
+    background: var(--color-intelligence-cyan);
+    color: #06080F;
+  }
+
+  :global([data-theme="light"]) .btn-primary,
+  :global(html.light) .btn-primary {
+    color: #FFFFFF;
+  }
+
+  .btn-primary:hover {
+    opacity: 0.9;
+  }
+
+  .btn-secondary {
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    border-color: var(--color-border);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--color-electric-blue);
+  }
+
+  .tiers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 3rem;
+  }
+
+  .tier-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 1.5rem;
+  }
+
+  .tier-card--featured {
+    border-color: rgba(86, 217, 232, 0.4);
+  }
+
+  .tier-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+  }
+
+  .tier-tag {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    letter-spacing: 0.05em;
+  }
+
+  .tier-pill {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+  }
+
+  .tier-pill--accent {
+    border-color: rgba(86, 217, 232, 0.4);
+    color: var(--color-intelligence-cyan);
+  }
+
+  .tier-title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin: 0 0 0.5rem;
+  }
+
+  .tier-desc {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .section-heading {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin: 0 0 1.25rem;
+  }
+
+  .criteria-block {
+    margin-bottom: 3rem;
+  }
+
+  .criteria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .criteria-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 1.25rem;
+  }
+
+  .criteria-num {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-intelligence-cyan);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .criteria-title {
+    font-family: var(--font-display);
+    font-size: 0.975rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin: 0 0 0.4rem;
+  }
+
+  .criteria-desc {
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .submit-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .submit-note {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    margin: -0.75rem 0 1.5rem;
+  }
+
+  .inline-link {
+    color: var(--color-intelligence-cyan);
+    text-decoration: underline;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.25rem;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .field--wide {
+    grid-column: 1 / -1;
+  }
+
+  .field-label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+
+  .req {
+    color: #F87171;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    background: var(--color-midnight-navy);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    padding: 0.6rem 0.75rem;
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    outline: none;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: var(--color-intelligence-cyan);
+  }
+
+  .field-err {
+    font-size: 0.75rem;
+    color: #F87171;
+    min-height: 0.9rem;
+  }
+
+  .form-actions {
+    margin-top: 1.25rem;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .manifest-output {
+    margin-top: 1.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .manifest-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .manifest-title {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--color-intelligence-cyan);
+  }
+
+  .manifest-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .btn-small {
+    padding: 0.45rem 0.85rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-family: var(--font-display);
+    background: var(--color-elevated);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-primary);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .btn-small--primary {
+    background: var(--color-intelligence-cyan);
+    border-color: transparent;
+    color: #06080F;
+    font-weight: 500;
+  }
+
+  :global([data-theme="light"]) .btn-small--primary,
+  :global(html.light) .btn-small--primary {
+    color: #FFFFFF;
+  }
+
+  .manifest-pre {
+    background: var(--color-console-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    padding: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--color-text-secondary);
+    overflow-x: auto;
+    margin: 0;
+  }
+
+  @media (max-width: 640px) {
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
