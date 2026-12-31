@@ -115,11 +115,13 @@ import { SITE } from '../../data/site';
             <span class="about-nav-desc">Research governance structure, roles, review processes and policies</span>
             <span class="about-nav-arrow">→</span>
           </a>
-          <a href="/about/people" class="about-nav-item">
-            <span class="about-nav-title">People &amp; Community</span>
-            <span class="about-nav-desc">Founder-led structure, leadership integrity and global contribution tracks</span>
-            <span class="about-nav-arrow">→</span>
-          </a>
+          {import.meta.env.DEV && (
+            <a href="/about/people" class="about-nav-item dev-only" title="Visible in Dev only">
+              <span class="about-nav-title">People &amp; Community</span>
+              <span class="about-nav-desc">Founder-led structure, leadership integrity and global contribution tracks</span>
+              <span class="about-nav-arrow">→</span>
+            </a>
+          )}
         </div>
       </div>
     </div>

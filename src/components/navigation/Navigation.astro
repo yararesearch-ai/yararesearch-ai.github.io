@@ -100,10 +100,12 @@ import YaraLogoMark from '../branding/YaraLogoMark.astro';
                     <span class="matrix-link-name">Founding Charter</span>
                     <span class="matrix-link-meta">Mission &amp; Independence</span>
                   </a>
-                  <a href="/about/people" class="matrix-link">
-                    <span class="matrix-link-name">People &amp; Fellows</span>
-                    <span class="matrix-link-meta">Leadership &amp; Cohorts</span>
-                  </a>
+                  {import.meta.env.DEV && (
+                    <a href="/about/people" class="matrix-link dev-only" title="Visible in Dev only">
+                      <span class="matrix-link-name">People &amp; Fellows</span>
+                      <span class="matrix-link-meta">Leadership &amp; Cohorts</span>
+                    </a>
+                  )}
                   <a href="/about/governance" class="matrix-link">
                     <span class="matrix-link-name">Governance</span>
                     <span class="matrix-link-meta">Methodology &amp; Ethics</span>
@@ -265,7 +267,9 @@ import YaraLogoMark from '../branding/YaraLogoMark.astro';
       
       <div class="mobile-group-title" style="margin-top: 1rem;">INITIATIVE</div>
       <a href="/about" class="mobile-nav-link">ABOUT LAB</a>
-      <a href="/about/people" class="mobile-nav-link">PEOPLE &amp; FELLOWS</a>
+      {import.meta.env.DEV && (
+        <a href="/about/people" class="mobile-nav-link dev-only" title="Visible in Dev only">PEOPLE &amp; FELLOWS</a>
+      )}
       <a href="/about/charter" class="mobile-nav-link">FOUNDING CHARTER</a>
       <a href="/about/governance" class="mobile-nav-link">GOVERNANCE</a>
       <a href="/community" class="mobile-nav-link">COMMUNITY</a>

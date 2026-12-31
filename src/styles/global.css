@@ -377,6 +377,51 @@ code {
   background-size: 40px 40px;
 }
 
+/* --- Dev-only action indicator ------------------------------------------ */
+.dev-only {
+  --dev-accent: #FBBF24;
+  --dev-border: rgba(251, 191, 36, 0.52);
+  --dev-bg: rgba(251, 191, 36, 0.08);
+  --dev-bg-hover: rgba(251, 191, 36, 0.14);
+
+  border: 1px dashed var(--dev-border) !important;
+  background-color: var(--dev-bg) !important;
+  border-radius: 6px;
+  transition: border-color var(--duration-fast), background-color var(--duration-fast), color var(--duration-fast);
+}
+
+.dev-only:hover {
+  border-color: var(--dev-accent) !important;
+  background-color: var(--dev-bg-hover) !important;
+}
+
+[data-theme="light"] .dev-only,
+html.light .dev-only {
+  --dev-accent: #B45309;
+  --dev-border: rgba(180, 83, 9, 0.5);
+  --dev-bg: rgba(245, 158, 11, 0.1);
+  --dev-bg-hover: rgba(245, 158, 11, 0.18);
+}
+
+/* Link-level colour & spacing adjustments (keeps flex/grid layouts intact) */
+.footer-nav-link.dev-only {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  margin-inline-start: -0.55rem;
+  color: var(--dev-accent);
+}
+
+.matrix-link.dev-only .matrix-link-name,
+.mobile-nav-link.dev-only,
+.about-nav-item.dev-only .about-nav-title {
+  color: var(--dev-accent);
+}
+
+.mobile-nav-link.dev-only {
+  padding: 0.45rem 0.65rem;
+}
+
 /* --- Reduced motion ----------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   *,

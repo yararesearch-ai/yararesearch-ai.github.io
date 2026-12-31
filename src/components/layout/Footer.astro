@@ -56,7 +56,9 @@ import YaraLogoMark from '../branding/YaraLogoMark.astro';
           <ul class="footer-nav-list">
             <li><a href="/community" class="footer-nav-link">Community</a></li>
             <li><a href="/about" class="footer-nav-link">About</a></li>
-            <li><a href="/about/people" class="footer-nav-link">People</a></li>
+            {import.meta.env.DEV && (
+              <li><a href="/about/people" class="footer-nav-link dev-only" title="Visible in Dev only">People</a></li>
+            )}
             <li><a href="/about/charter" class="footer-nav-link">Charter</a></li>
             <li><a href="/about/governance" class="footer-nav-link">Governance</a></li>
             <li><a href="/contact" class="footer-nav-link">Contact</a></li>
