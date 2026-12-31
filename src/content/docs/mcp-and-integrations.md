@@ -52,6 +52,14 @@ curl http://127.0.0.1:12345/mcp \
 - **Live SSE Client (`McpSseClient`):** Connect remote or local HTTP/SSE MCP servers using JSON-RPC 2.0 (`tools/*`, `resources/*`, `prompts/*`). Strictly enforces HTTPS or loopback HTTP only, rejects embedded URL credentials, blocks link-local/metadata SSRF hosts, disables redirects, caps responses at 2 MB, and times out after 5 seconds.
 - **Server Management & Secret Hygiene:** Edit registered MCP servers in place, configure **Arguments (JSON array)** and **Environment Variables (JSON object)**, and store secrets in your OS vault (returned masked as `••••••••` over IPC and preserved cleanly on re-save).
 
+## Optional Computer Use Integration (Desktop Helper)
+
+Enable optional screen-assisted workflows from **Tools & MCP -> Computer Use** without bundling extra binaries into the base installer:
+
+- **One-Click Managed Helper:** Downloads the official native helper with streamed progress and strict SHA-256 verification before install, with one-click removal anytime.
+- **4-Tier Safety & Fallbacks:** Evaluates host RAM, loaded model vision capability, and OS permissions. Text-only or memory-constrained setups stay safe in **Dry-Run Plan** mode (with a vision-filtered **Quick Load Model** shortcut).
+- **Strict Controls & Overlays:** Mutating actions require **Ask-Before** approval and are blocked in Read-Only mode, paired with physical mouse/keyboard takeover pause, double-`Escape` stop, live macOS active-window capture, and sanitized `#1..#N` overlay previews that auto-flag sensitive fields.
+
 ## IDE & Framework Presets
 
 ### VS Code (Continue Extension)

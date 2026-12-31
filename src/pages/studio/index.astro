@@ -43,6 +43,69 @@ const capabilities = [
   },
 ];
 
+const roleUseCases = [
+  {
+    role: 'Software Developers',
+    headline: 'Unlimited Local Coding Agent Backend',
+    useCase: 'Plug Continue, Cursor, Cline, or terminal coding agents into 127.0.0.1 for Claude Code / Codex-style workflows with zero token bills, zero rate limits, and full repo privacy.',
+    features: 'OpenAI/Anthropic API Server · MCP (/mcp) · mount:// + Transactional Undo Journal · SHA-256 tool pinning',
+  },
+  {
+    role: 'AI / ML Engineers',
+    headline: 'Pre-Ship Model Evaluation & Quant Lab',
+    useCase: 'Compare models, quants (Q4_K_M vs Q8_0), and KV-cache profiles systematically on your hardware before committing a model to production.',
+    features: 'Batch sweeps · Custom evals · pass@k / pass^k · p99 jitter · LLM-as-a-Judge · Live Perplexity',
+  },
+  {
+    role: 'Agent & Security Engineers',
+    headline: 'Offline Agent Red-Teaming & Policy Sandbox',
+    useCase: 'Test prompt injection, secret leaks, tool-chain loops, and Lethal Trifecta risks locally before deploying any agent to users.',
+    features: 'L0-L4 Autonomy Ladder · Rules/Skills/Personas · Guardrails · Hooks · Circuit Breaker · Red-Team suite',
+  },
+  {
+    role: 'Students, Career-Switchers & Educators',
+    headline: 'Interactive Local AI Bootcamp (Zero Cloud Cost)',
+    useCase: 'Learn Math, Deep Learning, Transformers, RAG, and Multimodal AI by dragging sliders, running labs, reading 15 papers, and earning shareable credentials.',
+    features: '11 tracks · 78 lessons · 11 Interactive Labs · 32 mini-labs · 15 Research papers · Hex-Node Achievements',
+  },
+  {
+    role: 'Researchers & Analysts',
+    headline: 'Private Deep-Literature & PDF Synthesis',
+    useCase: 'Ingest sensitive drafts, internal studies, or 50-page PDFs and ask cited questions with zero risk of leaking unpublished work to training pipelines.',
+    features: 'Air-gapped Local RAG · Hybrid search + citations · Paper Reader · SQLite notes · Custom packs',
+  },
+  {
+    role: 'Legal, Finance, Healthcare & Compliance',
+    headline: 'Privileged Document Triage & Audit-Ready AI',
+    useCase: 'Review contracts, claims, SOPs, or clinical notes completely offline with strict licensing and full auditability.',
+    features: 'Local RAG · Enterprise Policy Profiles · Secret redaction · Audit Log · 14 Industry Playbooks',
+  },
+  {
+    role: 'Enterprise IT / Platform Teams',
+    headline: 'Standardized, Governed Local AI Packs',
+    useCase: 'Package approved rules, skills, eval suites, and policies into one portable .yara-pack so every employee runs the same safe local setup.',
+    features: '.yara-pack import/export · Capability Snapshots · Governance · YMARS checksums · API rate limits',
+  },
+  {
+    role: 'Product Managers, Founders & Writers',
+    headline: 'Offline Strategy, Spec & Content Co-Pilot',
+    useCase: 'Draft PRDs, structured JSON specs, competitive analyses, or voice-dictated notes on flights and in confidential strategy sessions with zero subscription sprawl.',
+    features: 'Chat + Artifact Canvas · Structured JSON Schema · Offline Voice (STT/TTS) · Prompt Templates · Local RAG',
+  },
+  {
+    role: 'Edge / Field / OT Engineers',
+    headline: 'Zero-Internet Diagnostics & Vision Triage',
+    useCase: 'Run diagnostics manuals, inspect equipment photos/schematics with local VLMs, and query SOPs inside hangars, factories, rigs, or air-gapped sites.',
+    features: 'Hardware Safety Gate · Multimodal Vision (--mmproj) · Offline RAG · RAM telemetry',
+  },
+  {
+    role: 'Support & Operations Teams (NOC / Helpdesk)',
+    headline: 'Fast Local Ticket & Incident Triage',
+    useCase: 'Classify severity, extract structured JSON fields, and look up exact error codes from internal runbooks with low latency and zero data egress.',
+    features: 'Hybrid RAG (preserves HTTP_429 codes) · CDM / Classifier · Prompt Templates · Local API Gateway',
+  },
+];
+
 const industries = [
   { name: 'BFSI', focus: 'Policy QA, claims triage & audit-ready RAG' },
   { name: 'Healthcare', focus: 'Air-gapped notes, offline voice & checks' },
@@ -245,11 +308,36 @@ const productHighlights = [
     </div>
   </section>
 
-  <!-- Industry Playbooks -->
-  <section id="industries" class="studio-section studio-section--alt" aria-labelledby="industries-heading">
+  <!-- Use Cases by Role -->
+  <section id="use-cases" class="studio-section studio-section--alt" aria-labelledby="use-cases-heading">
     <div class="container">
       <div class="section-header">
-        <span class="research-id">02 / Industry Playbooks</span>
+        <span class="research-id">02 / Use Cases by Role</span>
+        <h2 id="use-cases-heading" class="section-title">Built for how every role actually works with AI</h2>
+        <p class="section-desc">
+          From unlimited local coding agents with zero token bills to air-gapped RAG, red-teaming, and interactive AI education - every workflow runs privately on your own hardware.
+          <a href="/studio/docs/use-cases-by-role" class="release-link">Read the full role matrix →</a>
+        </p>
+      </div>
+
+      <div class="roles-grid">
+        {roleUseCases.map(({ role, headline, useCase, features }) => (
+          <a href="/studio/docs/use-cases-by-role" class="role-card">
+            <span class="role-eyebrow">{role}</span>
+            <h3 class="role-headline">{headline}</h3>
+            <p class="role-usecase">{useCase}</p>
+            <span class="role-features">{features}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Industry Playbooks -->
+  <section id="industries" class="studio-section" aria-labelledby="industries-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="research-id">03 / Industry Playbooks</span>
         <h2 id="industries-heading" class="section-title">How local AI works across 14 real industries</h2>
         <p class="section-desc">
           YARA Research extended YARA Studio with a dedicated Industry tab so professionals outside ML can learn concrete, zero-egress AI workflows tailored to their sector - plus drag-and-drop custom JSON/Markdown packs for internal teams.
@@ -269,10 +357,10 @@ const productHighlights = [
   </section>
 
   <!-- Downloads -->
-  <section id="downloads" class="studio-section" aria-labelledby="downloads-heading">
+  <section id="downloads" class="studio-section studio-section--alt" aria-labelledby="downloads-heading">
     <div class="container">
       <div class="section-header">
-        <span class="research-id">03 / Downloads</span>
+        <span class="research-id">04 / Downloads</span>
         <h2 id="downloads-heading" class="section-title">Install YARA Studio</h2>
         <p class="section-desc">
           Download YARA Studio {release.tag} for macOS below. Installers include a ready-to-use local engine so you can run models out of the box without installing extra tools or Homebrew.
@@ -711,6 +799,63 @@ const productHighlights = [
   }
 
   /* Industry Playbooks Grid */
+  .roles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1px;
+    background: var(--color-border);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .role-card {
+    background: var(--color-surface);
+    padding: 1.35rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+  }
+
+  .role-card:hover {
+    background: var(--color-surface-elevated, var(--color-bg));
+  }
+
+  .role-eyebrow {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-accent, #0f766e);
+  }
+
+  .role-headline {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin: 0;
+  }
+
+  .role-usecase {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+    margin: 0;
+    flex: 1;
+  }
+
+  .role-features {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.7rem;
+    line-height: 1.45;
+    color: var(--color-text-muted, var(--color-text-secondary));
+    padding-top: 0.65rem;
+    margin-top: 0.25rem;
+    border-top: 1px solid var(--color-border);
+  }
+
   .industries-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
