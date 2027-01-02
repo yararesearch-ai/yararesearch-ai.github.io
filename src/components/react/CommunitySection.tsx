@@ -30,7 +30,7 @@ const CONTRIBUTION_PATHS = [
     title: 'Programme Lead',
     commitment: 'Programme-based',
     description:
-      'Lead research direction within one of the six programmes. Senior role requiring deep domain expertise and long-term commitment.',
+      'Lead research direction within one of the seven programmes. Senior role requiring deep domain expertise and long-term commitment.',
     availability: 'future' as const,
   },
   {

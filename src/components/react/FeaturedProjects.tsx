@@ -22,7 +22,7 @@ export default function FeaturedProjects() {
             Flagship research initiatives.
           </h2>
           <p className="projects-subtext">
-            Three initial research projects investigating the architecture of
+            Four active and proposed research projects investigating the architecture of
             next-generation intelligent systems. Each project follows the YARA
             research lifecycle: from hypothesis through experimentation to
             reproducible publication.

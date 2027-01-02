@@ -140,6 +140,28 @@ YARA Research may evolve into a formally constituted research organisation, inst
   - How can observability runtimes inspect internal agent decisions before action execution?
 - **Canonical URL:** https://yararesearch.com/research/programmes/ai-safety-evaluation-governance
 
+### Programme P07: Agent-Native Systems Programming
+- **Slug:** `agent-native-systems-programming`
+- **Initiative:** YARA Agent Programming Language Research Programme
+- **Focus:** Language-level foundations combining systems programming, functional programming, agent-oriented programming, and formal verification to inform the design of YAL.
+- **Founding Deliverable:** *Towards Agent-Native Systems Programming: Design Principles for YAL* (comparative design paper covering Rust, Zig, Nim, Blood, Rattle, Koka, Temporal, Agent Script, JADEL, Turn, ETAS, and traditional AOP; applies an Adopt/Adapt/Combine/Novel prior-art policy, explicit guarantee boundaries, a six-stage formal verification ladder, and the YAEB evaluation concept).
+- **Sub-areas:**
+  - Cognitive type systems for LLM inputs, outputs, and uncertain decisions
+  - Agent ownership, state, memory, and execution context models
+  - Typed effect systems for static tracking of tool calls and external actions
+  - Agent concurrency and isolated multi-agent coordination
+  - Formal verification, action contracts, and proof-guided orchestration
+  - Capability-based security and least-privilege resource identity
+  - Probabilistic computation semantics and deterministic interop
+- **Primary Research Questions:**
+  - How should a type system represent LLM inputs, outputs, and uncertain decisions?
+  - Who owns an agent's state, memory, and execution context across concurrent lifetimes?
+  - How can tool calls and externally visible actions be statically tracked via typed effects?
+  - What properties of autonomous agent execution can be formally proved before runtime?
+  - How can capability-based identity prevent agents from accessing unauthorized resources?
+  - How do probabilistic outputs, retries, and nondeterminism compose with deterministic typed programs?
+- **Canonical URL:** https://yararesearch.com/research/programmes/agent-native-systems-programming
+
 ---
 
 ## 3. Publication Metadata & BibTeX
@@ -163,6 +185,28 @@ YARA Research may evolve into a formally constituted research organisation, inst
   year={2026},
   number={YR-WP-2026-001},
   url={https://yararesearch.com/publications/beyond-agentic-ai-architectures}
+}
+```
+
+### Working Paper YR-WP-2027-001
+- **Title:** Towards Agent-Native Systems Programming: Design Principles for YAL
+- **Subtitle:** Comparative Foundations Across Systems, Agent-Oriented, and Effect-Typed Languages
+- **Authors:** Aditya Padwal (Lead Investigator)
+- **Institution:** YARA Research
+- **Date:** January 2027
+- **Status:** Active Working Paper / Research Agenda
+- **Programme:** P07 (Agent-Native Systems Programming)
+- **URL:** https://yararesearch.com/publications/towards-agent-native-systems-programming-yal
+- **Keywords:** YAL, Agent-Native Systems Programming, Cognitive Type Systems, Effect Systems, Agent-Oriented Programming, Formal Verification, Capability Security
+- **BibTeX:**
+```bibtex
+@techreport{padwal2027towardsyal,
+  title={Towards Agent-Native Systems Programming: Design Principles for YAL},
+  author={Padwal, Aditya},
+  institution={YARA Research},
+  year={2027},
+  number={YR-WP-2027-001},
+  url={https://yararesearch.com/publications/towards-agent-native-systems-programming-yal}
 }
 ```
 

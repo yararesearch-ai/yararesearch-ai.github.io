@@ -17,12 +17,15 @@ export default function ResearchAtlas() {
     'P04': { title: 'Local AI & Efficient Intelligence', type: 'Programme', url: '/research/programmes/local-ai-efficient-intelligence', relatesTo: ['YR-003', 'repo-local'] },
     'P05': { title: 'Knowledge, Context & Memory', type: 'Programme', url: '/research/programmes/knowledge-context-memory', relatesTo: ['YR-002', 'YR-003'] },
     'P06': { title: 'AI Safety, Evaluation & Governance', type: 'Programme', url: '/research/programmes/ai-safety-evaluation-governance', relatesTo: ['YR-001', 'repo-benchmarks'] },
+    'P07': { title: 'Agent-Native Systems Programming', type: 'Programme', url: '/research/programmes/agent-native-systems-programming', relatesTo: ['P02', 'P03', 'P06', 'YR-002', 'YR-004', 'YR-WP-2027-001'] },
 
     'YR-001': { title: 'Beyond Agentic AI', type: 'Project', url: '/research/projects/beyond-agentic-ai', relatesTo: ['P02', 'P06', 'YR-WP-2026-001', 'repo-benchmarks'] },
     'YR-002': { title: 'Lightweight AI Runtime', type: 'Project', url: '/research/projects/lightweight-ai-runtime', relatesTo: ['P02', 'P03', 'P05', 'repo-runtime'] },
     'YR-003': { title: 'Efficient Local Intelligence', type: 'Project', url: '/research/projects/efficient-local-intelligence', relatesTo: ['P04', 'P05', 'repo-local'] },
+    'YR-004': { title: 'YAL: Agent-Native Systems Language', type: 'Project', url: '/research/projects/agent-native-systems-yal', relatesTo: ['P07', 'P02', 'P03', 'P06', 'YR-WP-2027-001'] },
 
     'YR-WP-2026-001': { title: 'Beyond Agentic AI (Working Paper)', type: 'Publication', url: '/publications/beyond-agentic-ai-architectures', relatesTo: ['YR-001', 'P02'] },
+    'YR-WP-2027-001': { title: 'Towards Agent-Native Systems Programming (Working Paper)', type: 'Publication', url: '/publications/towards-agent-native-systems-programming-yal', relatesTo: ['YR-004', 'P07'] },
 
     'repo-benchmarks': { title: 'beyond-agentic-benchmarks', type: 'Repository', url: 'https://github.com/yararesearch-ai', relatesTo: ['YR-001', 'P02', 'P06'] },
     'repo-runtime': { title: 'lightweight-ai-runtime', type: 'Repository', url: 'https://github.com/yararesearch-ai', relatesTo: ['YR-002', 'P02', 'P03'] },
@@ -64,7 +67,7 @@ export default function ResearchAtlas() {
       {/* Nodes Landscape Grid */}
       <div className="atlas-landscape">
         <div className="atlas-nodes-grid">
-          <AnimatePresence mode="popLayout">
+          <AnimatePresence initial={false} mode="popLayout">
             {Object.entries(connections)
               .filter(([id, item]) => {
                 if (selectedType === 'programmes') return item.type === 'Programme';
@@ -108,7 +111,7 @@ export default function ResearchAtlas() {
         </div>
 
         {/* Selected Node Details Panel */}
-        <AnimatePresence mode="wait">
+        <AnimatePresence initial={false} mode="wait">
           {activeNode && connections[activeNode] && (
             <motion.aside
               key={activeNode}
@@ -264,7 +267,7 @@ export default function ResearchAtlas() {
           gap: 0.5rem;
           text-align: left;
           cursor: pointer;
-          transition: all 0.2s;
+          transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
         }
 
         .atlas-node-card:hover {

@@ -6,7 +6,7 @@ import { RESEARCH_PROGRAMMES } from '../../../data/research';
 
 <BaseLayout
   title="Research Programmes | YARA Research"
-  description="YARA Research operates six research programmes investigating the full spectrum of intelligent systems."
+  description="YARA Research operates seven research programmes investigating the full spectrum of intelligent systems."
 >
   <div class="page-hero">
     <div class="container">
@@ -17,11 +17,11 @@ import { RESEARCH_PROGRAMMES } from '../../../data/research';
       </div>
       <div class="page-hero-inner">
         <span class="research-id">Research Programmes</span>
-        <h1 class="page-title">Six research directions. One mission.</h1>
+        <h1 class="page-title">Seven research directions. One mission.</h1>
         <p class="page-subtitle">
-          YARA Research investigates AI through six interlocking programmes,
+          YARA Research investigates AI through seven interlocking programmes,
           each exploring a distinct dimension of intelligent systems, from
-          reasoning and architecture to safety and governance.
+          reasoning and agent-native languages to safety and governance.
         </p>
       </div>
     </div>
@@ -124,6 +124,10 @@ import { RESEARCH_PROGRAMMES } from '../../../data/research';
 
   .prog-card:hover { background: var(--color-elevated); }
 
+  .prog-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
   .prog-card-header {
     display: flex;
     align-items: center;
@@ -179,5 +183,6 @@ import { RESEARCH_PROGRAMMES } from '../../../data/research';
 
   @media (max-width: 768px) {
     .prog-grid { grid-template-columns: 1fr; }
+    .prog-card:last-child:nth-child(odd) { grid-column: auto; }
   }
 </style>

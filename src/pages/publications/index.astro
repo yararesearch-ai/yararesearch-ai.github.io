@@ -2,6 +2,8 @@
 // src/pages/publications/index.astro
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { PUBLICATIONS } from '../../data/research';
+
+const workingPaperCount = PUBLICATIONS.filter((pub) => pub.type === 'Working Paper').length;
 ---
 
 <BaseLayout
@@ -108,7 +110,7 @@ import { PUBLICATIONS } from '../../data/research';
             {
               type: 'Working Papers',
               desc: 'Preliminary research findings shared for community feedback before formal review. Clearly marked as preliminary.',
-              status: 'No publications yet',
+              status: workingPaperCount > 0 ? `${workingPaperCount} active working ${workingPaperCount === 1 ? 'paper' : 'papers'}` : 'No publications yet',
             },
             {
               type: 'Research Notes',

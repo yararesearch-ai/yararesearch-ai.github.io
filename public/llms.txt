@@ -34,7 +34,7 @@ YARA Research investigates the fundamental mechanics and systems engineering of 
 
 ## Research Programmes
 
-YARA Research organizes its research portfolio into six foundational programmes:
+YARA Research organizes its research portfolio into seven foundational programmes:
 
 ### 1. Intelligence & Reasoning (`P01`)
 - **Focus:** Investigating the nature, architectures, and mechanisms of machine intelligence.
@@ -78,6 +78,14 @@ YARA Research organizes its research portfolio into six foundational programmes:
 - **URL:** [https://yararesearch.com/research/programmes/ai-safety-evaluation-governance](https://yararesearch.com/research/programmes/ai-safety-evaluation-governance)
 - **Status:** Active
 
+### 7. Agent-Native Systems Programming (`P07`)
+- **Focus:** Investigating language-level foundations combining systems programming, functional abstractions, agent-oriented models, and formal verification to inform the design of YAL.
+- **Core Topics:** Cognitive type systems, agent ownership and memory models, typed effect systems, agent concurrency, formal verification and action contracts, capability-based security, and probabilistic computation semantics.
+- **Founding Deliverable:** *Towards Agent-Native Systems Programming: Design Principles for YAL* (comparative study of Rust, Zig, Nim, Blood, Rattle, Koka, Temporal, Agent Script, JADEL, Turn, and ETAS, using an Adopt/Adapt/Combine/Novel prior-art policy, staged verification ladder, and YAEB evaluation methodology).
+- **Key Question:** What language-level abstractions, type/effect systems, and verification guarantees should exist natively when LLMs and autonomous agents are part of program execution?
+- **URL:** [https://yararesearch.com/research/programmes/agent-native-systems-programming](https://yararesearch.com/research/programmes/agent-native-systems-programming)
+- **Status:** Active
+
 ---
 
 ## Active Research Projects
@@ -113,6 +121,14 @@ YARA Research organizes its research portfolio into six foundational programmes:
 - **Outputs:** Comparative benchmark suite, local routing toolkit.
 - **URL:** [https://yararesearch.com/research/projects/efficient-local-intelligence](https://yararesearch.com/research/projects/efficient-local-intelligence)
 
+### Project YR-004 - YAL: Agent-Native Systems Language
+- **Subtitle:** Designing Type, Effect, Ownership, and Verification Primitives for Agentic Software
+- **Programme:** `P07 - Agent-Native Systems Programming`
+- **Status:** Active
+- **Problem Statement:** Contemporary agent frameworks layer brittle orchestration over deterministic languages, while traditional AOP languages historically lacked sufficient systems-engineering guarantees. This project investigates native type, effect, ownership, capability, and verification primitives for YAL.
+- **Outputs:** Foundational design paper (*Towards Agent-Native Systems Programming: Design Principles for YAL*), comparative language taxonomy, draft core semantics.
+- **URL:** [https://yararesearch.com/research/projects/agent-native-systems-yal](https://yararesearch.com/research/projects/agent-native-systems-yal)
+
 ---
 
 ## Publications & Scientific Outputs
@@ -137,6 +153,26 @@ YARA Research adheres to a rigorous publication ladder. We distinguish between p
     year={2026},
     number={YR-WP-2026-001},
     url={https://yararesearch.com/publications/beyond-agentic-ai-architectures}
+  }
+  ```
+
+- **Identifier:** `YR-WP-2027-001`
+- **Title:** *Towards Agent-Native Systems Programming: Design Principles for YAL*
+- **Author:** Aditya Padwal (Lead Investigator)
+- **Date:** January 2027
+- **Status:** Active Working Paper / Research Agenda
+- **Programme:** `P07`
+- **Abstract:** Compares established and emerging languages (Rust, Zig, Nim, Blood, Rattle, JADEL, Turn, ETAS) to establish YAL's identity as Agent-Native Systems Programming across seven workstreams: cognitive type systems, agent ownership, effect systems, agent concurrency, formal verification, capability security, and probabilistic computation semantics.
+- **URL:** [https://yararesearch.com/publications/towards-agent-native-systems-programming-yal](https://yararesearch.com/publications/towards-agent-native-systems-programming-yal)
+- **BibTeX Citation:**
+  ```bibtex
+  @techreport{padwal2027towardsyal,
+    title={Towards Agent-Native Systems Programming: Design Principles for YAL},
+    author={Padwal, Aditya},
+    institution={YARA Research},
+    year={2027},
+    number={YR-WP-2027-001},
+    url={https://yararesearch.com/publications/towards-agent-native-systems-programming-yal}
   }
   ```
 

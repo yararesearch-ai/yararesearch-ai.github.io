@@ -128,12 +128,12 @@ export default function Hero({ reducedMotion = false }: HeroProps) {
           {/* Programme count — honest, no fake metrics */}
           <div className="hero-stats">
             <div className="hero-stat">
-              <span className="hero-stat-value">6</span>
+              <span className="hero-stat-value">7</span>
               <span className="hero-stat-label">Research Programmes</span>
             </div>
             <div className="hero-stat-sep" aria-hidden="true"/>
             <div className="hero-stat">
-              <span className="hero-stat-value">3</span>
+              <span className="hero-stat-value">4</span>
               <span className="hero-stat-label">Flagship Projects</span>
             </div>
             <div className="hero-stat-sep" aria-hidden="true"/>

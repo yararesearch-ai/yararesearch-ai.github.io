@@ -43,10 +43,10 @@ Built with **Astro + React + TypeScript + Tailwind CSS**, the website features a
 ```text
 /                               — Homepage (Hero with Intelligence Field, Philosophy, Programmes, Projects, Lifecycle, Closing)
 ├── /research                   — Research overview and complete agenda
-│   ├── /research/programmes    — Six founding research programmes index
+│   ├── /research/programmes    - Seven research programmes index
 │   │   └── /[slug]             — Programme details (e.g. Intelligence & Reasoning, Local AI)
 │   └── /research/projects      — Flagship research initiatives index
-│       └── /[slug]             — Project details (YR-001 Beyond Agentic AI, YR-002 Lightweight Runtime, YR-003 Local Intelligence)
+│       └── /[slug]             - Project details (YR-001 Beyond Agentic AI, YR-002 Lightweight Runtime, YR-003 Local Intelligence, YR-004 YAL)
 ├── /publications               — Scientific papers, technical reports, working papers (editorial empty state)
 ├── /open-source                — Open source repositories, benchmarks, and licensing principles
 ├── /community                  — Contributor tracks (Observer, Contributor, Fellow, Lead, Reviewer)

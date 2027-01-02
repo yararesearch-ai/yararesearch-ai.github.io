@@ -54,7 +54,7 @@ export default function ClosingCTA({ reducedMotion = false }: ClosingCTAProps) {
 
         {/* Decorative coordinates */}
         <div className="closing-coords" aria-hidden="true">
-          <span>YR · P01–P06</span>
+          <span>YR · P01–P07</span>
           <span>EST. 2026</span>
           <span>INDIA → GLOBAL</span>
         </div>

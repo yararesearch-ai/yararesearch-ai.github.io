@@ -59,6 +59,12 @@ const ICONS: Record<string, JSX.Element> = {
       <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
     </svg>
   ),
+  terminal: (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+      <polyline points="4 17 10 11 4 5"/>
+      <line x1="12" y1="19" x2="20" y2="19"/>
+    </svg>
+  ),
 };
 
 export default function ResearchProgrammes() {
@@ -71,11 +77,11 @@ export default function ResearchProgrammes() {
         <div className="programmes-header">
           <span className="research-id">Research Programmes</span>
           <h2 id="programmes-heading" className="programmes-headline">
-            Six research directions.{' '}
+            Seven research directions.{' '}
             <span className="programmes-headline-dim">One research mission.</span>
           </h2>
           <p className="programmes-subheadline">
-            YARA Research investigates AI through six interlocking programmes,
+            YARA Research investigates AI through seven interlocking programmes,
             each exploring a distinct dimension of intelligent systems.
           </p>
         </div>
@@ -241,6 +247,10 @@ export default function ResearchProgrammes() {
           cursor: default;
         }
 
+        .programme-card:last-child:nth-child(3n + 1) {
+          grid-column: 1 / -1;
+        }
+
         .programme-meta {
           display: flex;
           align-items: center;
@@ -360,11 +370,20 @@ export default function ResearchProgrammes() {
           .programmes-grid {
             grid-template-columns: repeat(2, 1fr);
           }
+          .programme-card:last-child:nth-child(3n + 1) {
+            grid-column: auto;
+          }
+          .programme-card:last-child:nth-child(odd) {
+            grid-column: 1 / -1;
+          }
         }
 
         @media (max-width: 640px) {
           .programmes-grid {
             grid-template-columns: 1fr;
+          }
+          .programme-card:last-child:nth-child(odd) {
+            grid-column: auto;
           }
         }
       `}</style>

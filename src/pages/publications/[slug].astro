@@ -96,10 +96,11 @@ const programme = RESEARCH_PROGRAMMES.find((p) => p.id === publication.programme
               <div class="notice-content">
                 <h3 class="notice-title">Publication Integrity &amp; Transparency Notice</h3>
                 <p>
-                  This publication is currently an active Working Paper / Research Proposal.
-                  Full technical reports and empirical evaluation datasets will be attached
-                  as benchmarks are executed under the YR-001 research project. We do not
-                  claim peer-reviewed conference acceptance until formal review is concluded.
+                  This publication is currently an active {publication.type} / Research Agenda
+                  under {programme ? `${programme.id} (${programme.title})` : 'YARA Research'}.
+                  Full technical reports and empirical evaluation artifacts will be attached
+                  as research progresses. We do not claim peer-reviewed conference acceptance
+                  until formal review is concluded.
                 </p>
               </div>
             </div>

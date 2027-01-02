@@ -4,6 +4,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import release from '../../data/studio-release.json';
 
+const downloadsEnabled = import.meta.env.DEV;
+
 const capabilities = [
   {
     id: '01',
@@ -129,9 +131,9 @@ const downloads = [
     arch: 'arm64 (M1 / M2 / M3 / M4)',
     artifact: release.downloads.aarch64.filename,
     details: `macOS 12.0+ · ${release.downloads.aarch64.sizeMb} MB · Built-in local engine (Metal + CPU)`,
-    status: `${release.tag} Available`,
-    available: 'live',
-    url: release.downloads.aarch64.url,
+    status: downloadsEnabled ? `${release.tag} Available` : 'Paused',
+    available: downloadsEnabled ? 'live' : 'paused',
+    url: downloadsEnabled ? release.downloads.aarch64.url : null,
     sha256: release.downloads.aarch64.sha256,
   },
   {
@@ -139,9 +141,9 @@ const downloads = [
     arch: 'x86_64',
     artifact: release.downloads.x64.filename,
     details: `macOS 12.0+ · ${release.downloads.x64.sizeMb} MB · Built-in local engine (CPU + Accelerate)`,
-    status: `${release.tag} Available`,
-    available: 'live',
-    url: release.downloads.x64.url,
+    status: downloadsEnabled ? `${release.tag} Available` : 'Paused',
+    available: downloadsEnabled ? 'live' : 'paused',
+    url: downloadsEnabled ? release.downloads.x64.url : null,
     sha256: release.downloads.x64.sha256,
   },
   {
@@ -204,14 +206,25 @@ const productHighlights = [
         </p>
 
         <div class="studio-hero-actions">
-          <a href="#downloads" class="btn-primary">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            <span>Download {release.tag}</span>
-          </a>
+          {downloadsEnabled ? (
+            <a href="#downloads" class="btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download {release.tag}</span>
+            </a>
+          ) : (
+            <button type="button" class="btn-primary btn-primary--disabled" disabled aria-disabled="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Downloads Paused</span>
+            </button>
+          )}
           <a href="/studio/docs" class="btn-secondary">
             <span>Read the Docs</span>
             <span aria-hidden="true">→</span>
@@ -363,21 +376,25 @@ const productHighlights = [
         <span class="research-id">04 / Downloads</span>
         <h2 id="downloads-heading" class="section-title">Install YARA Studio</h2>
         <p class="section-desc">
-          Download YARA Studio {release.tag} for macOS below. Installers include a ready-to-use local engine so you can run models out of the box without installing extra tools or Homebrew.
+          {downloadsEnabled
+            ? `Download YARA Studio ${release.tag} for macOS below. Installers include a ready-to-use local engine so you can run models out of the box without installing extra tools or Homebrew.`
+            : 'Direct downloads for YARA Studio are temporarily paused.'}{' '}
           <a href="/studio/releases" class="release-link">View release notes →</a>
         </p>
       </div>
 
-      <div class="terminal-install">
-        <div class="terminal-install-header">
-          <span class="note-label">Or Install via Terminal (macOS)</span>
-          <span class="terminal-meta">Auto-detects Apple Silicon / Intel · Verifies SHA-256</span>
+      {downloadsEnabled && (
+        <div class="terminal-install">
+          <div class="terminal-install-header">
+            <span class="note-label">Or Install via Terminal (macOS)</span>
+            <span class="terminal-meta">Auto-detects Apple Silicon / Intel · Verifies SHA-256</span>
+          </div>
+          <div class="terminal-cmd-row">
+            <code id="install-cmd" class="terminal-cmd">curl -fsSL https://yararesearch.com/install.sh | sh</code>
+            <button type="button" id="copy-install-cmd" class="terminal-copy-btn">Copy</button>
+          </div>
         </div>
-        <div class="terminal-cmd-row">
-          <code id="install-cmd" class="terminal-cmd">curl -fsSL https://yararesearch.com/install.sh | sh</code>
-          <button type="button" id="copy-install-cmd" class="terminal-copy-btn">Copy</button>
-        </div>
-      </div>
+      )}
 
       <div class="downloads-grid">
         {downloads.map(({ platform, arch, artifact, details, status, available, url, sha256 }) => (
@@ -425,7 +442,7 @@ const productHighlights = [
                 disabled
                 aria-disabled="true"
               >
-                <span>Planned Platform</span>
+                <span>{available === 'paused' ? 'Downloads Paused' : 'Planned Platform'}</span>
               </button>
             )}
           </div>
@@ -670,6 +687,19 @@ const productHighlights = [
 
   .btn-primary:hover {
     opacity: 0.92;
+  }
+
+  .btn-primary--disabled,
+  :global([data-theme="light"]) .btn-primary--disabled {
+    background: var(--color-elevated);
+    border-color: var(--color-border);
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+    opacity: 0.85;
+  }
+
+  .btn-primary--disabled:hover {
+    opacity: 0.85;
   }
 
   .btn-secondary {
