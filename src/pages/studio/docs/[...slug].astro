@@ -14,9 +14,99 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
+const downloadsEnabled = import.meta.env.DEV;
+const pauseInstallDownloads = entry.slug === 'installation' && !downloadsEnabled;
+
 const { Content, headings } = await entry.render();
+
+const prodInstallHeadings = [
+  { depth: 2, slug: 'downloads-paused', text: 'Installers & Direct Downloads' },
+  { depth: 2, slug: 'first-launch-on-macos-gatekeeper', text: 'First Launch on macOS (Gatekeeper)' },
+  { depth: 2, slug: 'zero-setup-local-engine', text: 'Zero-Setup Local Engine' },
+  { depth: 2, slug: 'local-data-folder', text: 'Local Data Folder' },
+];
 ---
 
-<DocsLayout entry={entry} headings={headings}>
-  <Content />
+<DocsLayout entry={entry} headings={pauseInstallDownloads ? prodInstallHeadings : headings}>
+  {pauseInstallDownloads ? (
+    <>
+      <p>
+        YARA Studio is a native desktop app targeting <strong>macOS 12.0 or later</strong> on both Apple Silicon and Intel Macs.
+      </p>
+
+      <h2 id="downloads-paused">Installers &amp; Direct Downloads</h2>
+      <blockquote>
+        <p>
+          Direct downloads and terminal installation for YARA Studio are temporarily paused.
+          You can review release notes on the <a href="/studio/releases">YARA Studio Release Notes</a> page
+          or check <a href="/studio">YARA Studio</a> for updates.
+        </p>
+      </blockquote>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Platform</th>
+            <th>Architecture</th>
+            <th>Status</th>
+            <th>Local Engine</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>macOS (Apple Silicon)</strong></td>
+            <td><code>arm64</code> (M1-M4)</td>
+            <td>Paused</td>
+            <td>Built-in (Metal + CPU)</td>
+          </tr>
+          <tr>
+            <td><strong>macOS (Intel)</strong></td>
+            <td><code>x86_64</code></td>
+            <td>Paused</td>
+            <td>Built-in (CPU + Accelerate)</td>
+          </tr>
+          <tr>
+            <td><strong>Windows</strong></td>
+            <td><code>x64</code> (<code>.msi</code> / NSIS)</td>
+            <td>Planned</td>
+            <td>Coming later</td>
+          </tr>
+          <tr>
+            <td><strong>Linux</strong></td>
+            <td><code>x64</code> (<code>.deb</code> / <code>AppImage</code>)</td>
+            <td>Planned</td>
+            <td>Coming later</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="first-launch-on-macos-gatekeeper">First Launch on macOS (Gatekeeper)</h2>
+      <p>Initial beta macOS builds display a Gatekeeper warning on first launch.</p>
+      <ol>
+        <li>Drag <strong>YARA Studio.app</strong> into your <strong>Applications</strong> folder.</li>
+        <li>Open the app once and dismiss the warning dialog.</li>
+        <li>Open <strong>System Settings → Privacy &amp; Security</strong>.</li>
+        <li>Scroll to the Security section and click <strong>Open Anyway</strong> next to YARA Studio.</li>
+      </ol>
+
+      <h2 id="zero-setup-local-engine">Zero-Setup Local Engine</h2>
+      <p>
+        macOS installers include a ready-to-use local inference engine - no Homebrew or extra command-line packages are required.
+        If you already have an existing local runtime installed on your system (such as Ollama or another compatible tool), YARA can connect to or use it automatically.
+      </p>
+
+      <h2 id="local-data-folder">Local Data Folder</h2>
+      <p>All of your data stays strictly on your computer inside <code>~/.yara</code>:</p>
+      <ul>
+        <li>Conversation history, settings, evaluation results, and Learn progress</li>
+        <li>Downloaded and imported model weights (<code>.gguf</code> files, including multi-part split models)</li>
+        <li>Local document collections for RAG search</li>
+      </ul>
+      <p>
+        To check your hardware profile, engine status, and offline readiness anytime, open <strong>Diagnostics</strong> in the sidebar.
+      </p>
+    </>
+  ) : (
+    <Content />
+  )}
 </DocsLayout>

@@ -232,16 +232,18 @@ const productHighlights = [
           <a href="/studio/list-model" class="btn-secondary">
             <span>List Your Model</span>
           </a>
-          <a
-            href="/studio/releases"
-            id="studio-download-count"
-            class="hero-download-count"
-            hidden
-            title="Live download count across GitHub Releases"
-          >
-            <span class="hero-download-dot" aria-hidden="true"></span>
-            <span id="studio-download-count-text"></span>
-          </a>
+          {downloadsEnabled && (
+            <a
+              href="/studio/releases"
+              id="studio-download-count"
+              class="hero-download-count"
+              hidden
+              title="Live download count across GitHub Releases"
+            >
+              <span class="hero-download-dot" aria-hidden="true"></span>
+              <span id="studio-download-count-text"></span>
+            </a>
+          )}
         </div>
 
         <div class="studio-pillars" aria-label="Core principles">
@@ -1287,45 +1289,47 @@ const productHighlights = [
   }
 </style>
 
-<script is:inline>
-  (function () {
-    const CACHE_KEY = 'yara_studio_dl_count_v1';
-    const CACHE_TTL_MS = 10 * 60 * 1000;
-    const API_URL = 'https://api.github.com/repos/yara-releases/yara-studio-releases/releases';
+{downloadsEnabled && (
+  <script is:inline>
+    (function () {
+      const CACHE_KEY = 'yara_studio_dl_count_v1';
+      const CACHE_TTL_MS = 10 * 60 * 1000;
+      const API_URL = 'https://api.github.com/repos/yara-releases/yara-studio-releases/releases';
 
-    const el = document.getElementById('studio-download-count');
-    const textEl = document.getElementById('studio-download-count-text');
-    if (!el || !textEl) return;
+      const el = document.getElementById('studio-download-count');
+      const textEl = document.getElementById('studio-download-count-text');
+      if (!el || !textEl) return;
 
-    function render(count) {
-      if (typeof count !== 'number' || count < 1) return;
-      textEl.textContent = count.toLocaleString() + (count === 1 ? ' download' : ' downloads');
-      el.hidden = false;
-    }
-
-    try {
-      const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
-      if (cached && Date.now() - cached.ts < CACHE_TTL_MS) {
-        render(cached.count);
-        return;
+      function render(count) {
+        if (typeof count !== 'number' || count < 1) return;
+        textEl.textContent = count.toLocaleString() + (count === 1 ? ' download' : ' downloads');
+        el.hidden = false;
       }
-    } catch (_) {}
 
-    fetch(API_URL, { headers: { Accept: 'application/vnd.github+json' } })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((releases) => {
-        if (!Array.isArray(releases)) return;
-        let total = 0;
-        for (const r of releases) {
-          for (const a of r.assets || []) {
-            total += Number(a.download_count || 0);
-          }
+      try {
+        const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
+        if (cached && Date.now() - cached.ts < CACHE_TTL_MS) {
+          render(cached.count);
+          return;
         }
-        try {
-          sessionStorage.setItem(CACHE_KEY, JSON.stringify({ count: total, ts: Date.now() }));
-        } catch (_) {}
-        render(total);
-      })
-      .catch(() => {});
-  })();
-</script>
+      } catch (_) {}
+
+      fetch(API_URL, { headers: { Accept: 'application/vnd.github+json' } })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((releases) => {
+          if (!Array.isArray(releases)) return;
+          let total = 0;
+          for (const r of releases) {
+            for (const a of r.assets || []) {
+              total += Number(a.download_count || 0);
+            }
+          }
+          try {
+            sessionStorage.setItem(CACHE_KEY, JSON.stringify({ count: total, ts: Date.now() }));
+          } catch (_) {}
+          render(total);
+        })
+        .catch(() => {});
+    })();
+  </script>
+)}
